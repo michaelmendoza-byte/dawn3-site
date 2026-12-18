@@ -20,10 +20,7 @@
 @keyframes drift{0%{transform:scale(1.04) translate3d(-1.5%,-1%,0)}100%{transform:scale(1.14) translate3d(1.5%,1.5%,0)}}
 .h1{font-size:clamp(40px,6vw,86px);max-width:16ch;font-weight:600}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
-.list{display:grid;gap:14px;margin-top:34px}
-.list div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:22px;border-radius:20px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(238,237,231,.12)}
-.list em{font:600 36px/1 var(--display);font-style:normal;color:var(--lilac)}
-.list b{display:block;font-size:18px;margin-bottom:4px}.list p{color:var(--body);font-size:15px}
+.flow{margin-top:34px}
 form{background:var(--glass);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(238,237,231,.14);border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;position:sticky;top:96px;box-shadow:0 50px 120px rgba(0,0,0,.5)}
 form h2{font-size:clamp(30px,3vw,40px)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -37,7 +34,7 @@ details p{color:var(--body);margin-top:12px}
 </style>
 </head>
 <body>
-<header class="hdr"><div class="wrap"><a class="brand" href="index.html">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="index.html#system">The system</a><a href="index.html#who">Who</a><a class="btn btn--lime btn--sm" href="book.html">Book a consult</a></nav></div></header>
+<header class="hdr"><div class="wrap"><a class="brand" href="index.html">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="index.html#system">How it works</a><a href="index.html#who">Who</a><a class="btn btn--lime btn--sm" href="book.html">Book a consult</a></nav></div></header>
 <main>
 <section class="top"><div class="wrap">
   <p class="label rv">For Sydney aesthetic clinics &amp; dental practices</p>
@@ -48,12 +45,12 @@ details p{color:var(--body);margin-top:12px}
 <section class="sec" style="border-top:0;padding-top:20px"><div class="wrap grid2">
   <div>
     <h2 class="h2 rv">How it works</h2>
-    <div class="list">
-      <div class="rv"><em>1</em><div><b>You send your page</b><p>Your name, clinic and Instagram handle. About a minute.</p></div></div>
-      <div class="rv d1"><em>2</em><div><b>I go through it properly</b><p>Your grid, your last month of posts, your bio and how a new patient would see you before they call.</p></div></div>
-      <div class="rv d2"><em>3</em><div><b>You get a video audit</b><p>A short screen recording: what's working, what's turning people away, what to fix first.</p></div></div>
-      <div class="rv d3"><em>4</em><div><b>A 45-minute consult, if you want one</b><p>We walk through it together and you decide if the Booked Chair System fits. No pitch deck, no pressure.</p></div></div>
-    </div>
+    <ol class="flow rv d1" aria-label="How the audit works">
+      <li style="--k:0"><span class="node">1</span><div><p class="when">About a minute</p><h3>You send your page</h3><p>Your name, clinic and Instagram handle.</p></div></li>
+      <li style="--k:1"><span class="node">2</span><div><p class="when">Within 24 hours</p><h3>I go through it properly</h3><p>Your grid, your last month of posts, your bio, and how a new patient sees you before they call.</p></div></li>
+      <li style="--k:2"><span class="node">3</span><div><p class="when">Yours to keep</p><h3>You get a video audit</h3><p>A short screen recording: what's working, what's turning people away, what to fix first.</p></div></li>
+      <li style="--k:3"><span class="node">4</span><div><p class="when">Only if you want one</p><h3>A 45-minute consult</h3><p>We walk through it together and you decide if the Booked Chair System fits. No pitch, no pressure.</p></div></li>
+    </ol>
   </div>
   <form id="f" class="rv" novalidate>
     <h2>Request your audit</h2>

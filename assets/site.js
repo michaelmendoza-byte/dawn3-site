@@ -103,4 +103,4 @@ document.documentElement.classList.add('js');
 })();
 
 /* mobile CTA appears after the first screen */
-(function(){var m=document.querySelector('.mcta');if(!m)return;var f=function(){m.classList.toggle('show',scrollY>innerHeight*.6)};addEventListener('scroll',f,{passive:true});f()})();
+(function(){var m=document.querySelector('.mcta');if(!m)return;var f=function(){var on=scrollY>innerHeight*.6;m.classList.toggle('show',on);document.body.classList.toggle('mcta-on',on)};addEventListener('scroll',f,{passive:true});f()})();

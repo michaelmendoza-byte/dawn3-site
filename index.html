@@ -63,17 +63,9 @@
 .prob i{font:600 15px/1 var(--display);font-style:normal;color:var(--lime)}
 @media(max-width:900px){.probs{grid-template-columns:minmax(0,1fr)}}
 
-/* system: sticky title, steps scroll past */
-.sys{display:grid;gap:44px}
-.sys .stick{max-width:46rem}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.step{display:grid;gap:22px;align-content:start;padding:30px 26px;border-radius:24px;background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(238,237,231,.12);transition:transform .6s var(--ease),border-color .4s}
-.step:hover{transform:translateY(-6px);border-color:var(--lilac)}
-.step em{font:600 56px/1 var(--display);font-style:normal;color:var(--lilac);letter-spacing:-.04em}
-.step h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
-.step p{color:var(--body)}
-.step small{display:block;margin-top:14px;font-size:13px;color:var(--label)}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* how it works layout (flow styles live in site.css) */
+.sys{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
+@media(max-width:980px){.sys{grid-template-columns:minmax(0,1fr);gap:44px}.sys-head{max-width:40rem}}
 
 /* included */
 .inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:48px;border-top:1px solid var(--line)}
@@ -112,7 +104,7 @@
 <body>
 <header class="hdr"><div class="wrap">
   <a class="brand" href="#top">Dawn3<span>.</span></a>
-  <nav class="nav" aria-label="Primary"><a href="#why">Why</a><a href="#system">The system</a><a href="#who">Who</a><a class="btn btn--lime btn--sm" href="audit.html">Free audit</a></nav>
+  <nav class="nav" aria-label="Primary"><a href="#why">Why</a><a href="#system">How it works</a><a href="#who">Who</a><a class="btn btn--lime btn--sm" href="audit.html">Free audit</a></nav>
 </div></header>
 
 <main id="top">
@@ -165,20 +157,21 @@
   </div>
 </section>
 
-<section class="sec page" id="system" data-name="System">
+<section class="sec page" id="system" data-name="How it works">
   <div class="wrap sys">
-    <div class="stick">
-      <p class="label rv">How</p>
+    <div class="sys-head">
+      <p class="label rv">How it works</p>
       <h2 class="h2 rv">The Booked Chair <span class="lilac">System</span>.</h2>
-      <p class="lead rv d1">Four steps. Each one hands off to the next, from the first time someone sees you to the moment they sit in your chair.</p>
-      <div class="cta rv d2"><a class="btn btn--lime" href="audit.html">Start with a free audit →</a></div>
+      <p class="lead rv d1">Four steps, each one handing off to the next. From the first time someone finds your page to the moment they sit in your chair.</p>
+      <div class="cta rv d2"><a class="btn btn--lime" href="audit.html">Start with step 1, free →</a></div>
     </div>
-    <div class="steps">
-      <article class="step rv"><em>1</em><div><h3>The audit</h3><p>A short video walk-through of your clinic's page: what a new patient sees, what's turning them away, and what to fix first. Free, and yours to keep.</p></div></article>
-      <article class="step rv"><em>2</em><div><h3>Film</h3><p>One half-day shoot a month at your clinic. Your practitioners, your space, your treatments, filmed properly.</p><small>Every piece checked against AHPRA's advertising guidelines.</small></div></article>
-      <article class="step rv"><em>3</em><div><h3>Post</h3><p>The month's content edited and posted on a schedule. You approve it once and never think about it again.</p></div></article>
-      <article class="step rv"><em>4</em><div><h3>Follow up</h3><p>Every DM and enquiry gets an instant reply with your booking link, plus a follow-up script your front desk can use. Nobody who reaches out goes cold.</p></div></article>
-    </div>
+    <ol class="flow rv d1" aria-label="The four steps">
+      <li style="--k:0"><span class="node">1</span><div><p class="when">Free · this week</p><h3>The audit</h3><p>A short video walk-through of your page: what a new patient sees, what turns them away, and what to fix first. Yours to keep.</p></div></li>
+      <li style="--k:1"><span class="node">2</span><div><p class="when">Once a month · half a day</p><h3>Film</h3><p>One shoot at your clinic. Your team, your space, your treatments, filmed properly and checked against AHPRA's guidelines.</p></div></li>
+      <li style="--k:2"><span class="node">3</span><div><p class="when">Every day · one approval</p><h3>Post</h3><p>The month's content edited and scheduled. You approve it once, then it goes out daily.</p></div></li>
+      <li style="--k:3"><span class="node">4</span><div><p class="when">Within minutes</p><h3>Follow up</h3><p>Every DM and enquiry gets an instant reply with your booking link, plus a short script your front desk can use.</p></div></li>
+      <li class="end" style="--k:4"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>Booked.</h3></div></li>
+    </ol>
   </div>
 </section>
 
