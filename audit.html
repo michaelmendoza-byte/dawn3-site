@@ -89,10 +89,15 @@ details p{color:var(--body);margin-top:12px}
     if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
     err.hidden=true;
     const lead={name:g('fn'),mobile:g('mob'),email:g('em'),clinic:g('cl'),instagram:g('ig'),type:g('ty'),page:location.href,at:new Date().toISOString()};
-    /* 1. save the lead before anything else, so nobody is lost if they skip booking.
-       Paste the lead-capture webhook URL (GoHighLevel inbound webhook) into LEAD_ENDPOINT to switch it on. */
-    const LEAD_ENDPOINT='';
-    if(LEAD_ENDPOINT){try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(lead)})}catch(_){}}
+    /* 1. save the lead in GoHighLevel before anything else, so nobody is lost if they skip booking.
+       LEAD_ENDPOINT = the inbound webhook URL of the GHL workflow "Website · Clinic audit lead".
+       Sent form-encoded with keepalive so it survives the jump to the booking page. */
+    const LEAD_ENDPOINT='https://services.leadconnectorhq.com/hooks/ugD55zfwCQswuUUWB8IV/webhook-trigger/ce8f9ca6-7633-404f-a045-dcbc9e01f9b2';
+    if(LEAD_ENDPOINT){
+      const u=new URLSearchParams(location.search);
+      const body=new URLSearchParams({first_name:lead.name,phone:lead.mobile,email:lead.email,company_name:lead.clinic,instagram:lead.instagram,clinic_type:lead.type,source:'website',form:'clinic-audit',page:lead.page,utm_source:u.get('utm_source')||'',utm_campaign:u.get('utm_campaign')||'',submitted_at:lead.at});
+      try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
+    }
     /* 2. tell Meta an audit was requested */
     if(window.fbq)fbq('track','Lead',{content_name:'Free page audit'});
     /* 3. straight to booking, details carried over */

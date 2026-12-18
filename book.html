@@ -56,8 +56,8 @@
 <script src="assets/site.js"></script>
 <script>
 {
-  /* Booking link. Swap for the 45-minute clinic consult event once it exists in Calendly. */
-  const CAL_URL='https://calendly.com/michaelmendoza-dawn3studio/15-min-intro-call';
+  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney. */
+  const CAL_URL='https://calendly.com/michaelmendoza-dawn3studio/clinic-consult-45-min';
   const q=new URLSearchParams(location.search),name=q.get('name')||'',email=q.get('email')||'';
   const notes=[q.get('clinic')&&('Clinic: '+q.get('clinic')),q.get('suburb')&&('Suburb: '+q.get('suburb')),q.get('ig')&&('Instagram: '+q.get('ig')),q.get('type')&&('Type: '+q.get('type')),q.get('mobile')&&('Mobile: '+q.get('mobile'))].filter(Boolean).join(' | ');
   const p=new URLSearchParams({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d'});
