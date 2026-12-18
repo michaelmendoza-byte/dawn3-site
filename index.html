@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Dawn3","url":"https://dawn3studio.com/","image":"https://dawn3studio.com/og-image.png","description":"Content, posting and enquiry follow-up for Sydney aesthetic clinics and dental practices.","areaServed":"Sydney NSW","founder":{"@type":"Person","name":"Michael Mendoza"}}
@@ -29,51 +29,51 @@
 <style>
 /* hero: living silk behind, big type, a clinic day filling up */
 .hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;isolation:isolate}
-.silk{position:absolute;inset:-8%;z-index:-2;background:url(assets/silk.jpg) center/cover;opacity:.55;animation:drift 28s ease-in-out infinite alternate;filter:saturate(.9)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 30% 40%,rgba(9,9,9,.35),#090909 85%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 55% at 22% 48%,rgba(9,9,9,.45),transparent 75%)}
 @keyframes drift{0%{transform:scale(1.04) translate3d(-1.5%,-1%,0) rotate(-.6deg)}100%{transform:scale(1.14) translate3d(1.5%,1.5%,0) rotate(.8deg)}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,72px);align-items:center}
-.h1{font-size:clamp(50px,8.2vw,124px);line-height:.94}
+.h1{font-size:clamp(44px,6.6vw,96px);line-height:1;font-weight:600}
 .hero .lead{max-width:34rem}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-.day{background:rgba(13,12,18,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:26px;padding:22px;box-shadow:0 50px 120px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.day{background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(238,237,231,.12);border-radius:26px;padding:22px;box-shadow:0 50px 120px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
 .day h3{font:700 14px var(--sans);color:var(--label);display:flex;justify-content:space-between;margin-bottom:16px}
 .slots{display:grid;gap:8px}
 .slot{height:44px;border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--label);position:relative;overflow:hidden}
 .slot::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lilac),#b9a8f5);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease);transition-delay:calc(var(--n)*.32s + .6s)}
 .slot span{position:relative;transition:color .6s;transition-delay:calc(var(--n)*.32s + .9s)}
 .day.in .slot::before{transform:none}.day.in .slot span{color:#141319;font-weight:700}
-.day .done{margin-top:16px;font:800 30px var(--display);opacity:0;transition:opacity .8s 2.9s}.day.in .done{opacity:1}
+.day .done{margin-top:16px;font:600 28px var(--display);letter-spacing:-.03em;opacity:0;transition:opacity .8s 2.9s}.day.in .done{opacity:1}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.day{max-width:420px}}
 
 /* film band */
 .film{padding:0 0 clamp(80px,10vw,130px)}
 .frame{position:relative;aspect-ratio:16/9;border-radius:clamp(16px,2vw,28px);overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 60px 140px rgba(0,0,0,.6)}
 .frame video,.frame img{width:100%;height:100%;object-fit:cover}
-.frame .tag{position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:700;background:rgba(9,9,9,.7);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;border:1px solid var(--border)}
+.frame .tag{z-index:2;position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:700;background:rgba(9,9,9,.7);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;border:1px solid var(--border)}
 .frame .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--lime);border:0;cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--ease)}
 .frame .play:hover{transform:scale(1.08)}
 .frame .play::before{content:"";border-left:22px solid #0b0b0b;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 
 /* why */
 .probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
-.prob{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px 28px 34px;transition:transform .6s var(--ease),border-color .4s}
+.prob{background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(238,237,231,.12);border-radius:22px;padding:30px 28px 34px;transition:transform .6s var(--ease),border-color .4s}
 .prob:hover{transform:translateY(-6px);border-color:#5a5860}
-.prob b{display:block;font:800 26px/1.08 var(--display);margin:18px 0 12px}
+.prob b{display:block;font:600 24px/1.15 var(--display);letter-spacing:-.03em;margin:18px 0 12px}
 .prob p{color:var(--body);font-size:16px}
-.prob i{font:800 54px/1 var(--display);font-style:normal;color:#2a2930}
+.prob i{font:600 15px/1 var(--display);font-style:normal;color:var(--lime)}
 @media(max-width:900px){.probs{grid-template-columns:minmax(0,1fr)}}
 
 /* system: sticky title, steps scroll past */
-.sys{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
-.sys .stick{position:sticky;top:110px;align-self:start}
-.steps{display:grid;gap:18px}
-.step{display:grid;grid-template-columns:80px minmax(0,1fr);gap:22px;padding:34px 30px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
-.step em{font:800 64px/1 var(--display);font-style:normal;color:var(--lilac)}
-.step h3{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
+.sys{display:grid;gap:44px}
+.sys .stick{max-width:46rem}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{display:grid;gap:22px;align-content:start;padding:30px 26px;border-radius:24px;background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(238,237,231,.12);transition:transform .6s var(--ease),border-color .4s}
+.step:hover{transform:translateY(-6px);border-color:var(--lilac)}
+.step em{font:600 56px/1 var(--display);font-style:normal;color:var(--lilac);letter-spacing:-.04em}
+.step h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
 .step p{color:var(--body)}
 .step small{display:block;margin-top:14px;font-size:13px;color:var(--label)}
-@media(max-width:900px){.sys{grid-template-columns:minmax(0,1fr)}.sys .stick{position:static}.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 
 /* included */
 .inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:48px;border-top:1px solid var(--line)}
@@ -86,7 +86,7 @@
 /* standards */
 .std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
 .std div{padding:28px 24px;border-left:1px solid var(--lime)}
-.std b{display:block;font:800 clamp(34px,3.6vw,52px)/1 var(--display);margin-bottom:12px}
+.std b{display:block;font:600 clamp(32px,3.2vw,46px)/1 var(--display);letter-spacing:-.04em;margin-bottom:12px}
 .std p{color:var(--body);font-size:15px}
 @media(max-width:900px){.std{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.std{grid-template-columns:minmax(0,1fr)}}
@@ -96,16 +96,15 @@
 .who figure{margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--border);aspect-ratio:4/5}
 .who figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
 .who p{color:var(--body);font-size:18px;margin-top:18px}
-.who .sig{font:800 22px var(--display);color:var(--fg);margin-top:28px}
+.who .sig{font:600 22px var(--display);letter-spacing:-.03em;color:var(--fg);margin-top:28px}
 @media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}.who figure{max-width:420px}}
 
 /* results */
-.empty{margin-top:36px;padding:40px;border:1px dashed var(--border);border-radius:22px;color:var(--body);max-width:52rem}
+.empty{margin-top:36px;padding:40px;border:1px dashed rgba(238,237,231,.25);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;color:var(--body);max-width:52rem}
 
 /* final cta */
 .final{text-align:center;overflow:hidden;position:relative;isolation:isolate}
-.final .silk{opacity:.35}
-.final .h2{font-size:clamp(46px,7.5vw,108px);max-width:14ch;margin:0 auto}
+.final .h2{font-size:clamp(42px,6.4vw,92px);max-width:16ch;margin:0 auto}
 .final .cta{justify-content:center}
 .final .fine{margin-top:22px}
 </style>
@@ -117,14 +116,15 @@
 </div></header>
 
 <main id="top">
-<section class="hero">
-  <div class="silk" aria-hidden="true"></div>
+<section class="hero page" data-name="Start">
+  
   <div class="wrap">
     <div>
       <p class="label rv">Sydney aesthetic clinics &amp; dental practices</p>
       <h1 class="h1 laser">Your work is excellent. Your chair should be full.</h1>
       <p class="lead rv d2">Patients look you up before they book. Dawn3 films your clinic, posts it for you and makes sure every enquiry hears back fast, so the people who find you end up in your chair.</p>
       <div class="cta rv d3"><a class="btn btn--lime" href="audit.html">Get a free page audit →</a><a class="btn" href="book.html">Book a consult</a></div>
+      <p class="micro rv d3"><b>Free.</b> Takes a minute. A video audit you keep, whether we work together or not.</p>
     </div>
     <div class="day rv" aria-label="An example clinic day filling with bookings">
       <h3><span>Tuesday</span><span>Treatment room 1</span></h3>
@@ -141,7 +141,7 @@
   </div>
 </section>
 
-<section class="film" id="film" aria-label="The Dawn3 film">
+<section class="film page" id="film" data-name="Film" aria-label="The Dawn3 film">
   <div class="wrap">
     <div class="frame rv" data-speed="-0.04">
       <video id="vid" playsinline preload="none" poster="assets/film-poster.jpg"></video>
@@ -151,7 +151,7 @@
   </div>
 </section>
 
-<section class="sec" id="why">
+<section class="sec page" id="why" data-name="Why">
   <div class="wrap">
     <p class="label rv">Why</p>
     <h2 class="h2 rv">The best clinic doesn't always get <span class="lilac">booked</span>.</h2>
@@ -161,10 +161,11 @@
       <div class="prob rv d1"><i>02</i><b>Posting stops when it gets busy</b><p>Content is the first thing to go when the books are full, and the first thing a new patient notices is missing.</p></div>
       <div class="prob rv d2"><i>03</i><b>Enquiries go cold</b><p>A message lands at 7pm. The front desk replies tomorrow. By then they've booked with the clinic that answered first.</p></div>
     </div>
+    <div class="cta rv"><a class="btn btn--lime" href="audit.html">See what your page is missing →</a></div>
   </div>
 </section>
 
-<section class="sec" id="system">
+<section class="sec page" id="system" data-name="System">
   <div class="wrap sys">
     <div class="stick">
       <p class="label rv">How</p>
@@ -181,7 +182,7 @@
   </div>
 </section>
 
-<section class="sec" id="what">
+<section class="sec page" id="what" data-name="Included">
   <div class="wrap">
     <p class="label rv">What's included</p>
     <h2 class="h2 rv">One monthly engagement.</h2>
@@ -198,7 +199,7 @@
   </div>
 </section>
 
-<section class="sec" id="standard">
+<section class="sec page" id="standard" data-name="Standard">
   <div class="wrap">
     <p class="label rv">Our standard</p>
     <h2 class="h2 rv">What we hold ourselves to.</h2>
@@ -211,7 +212,7 @@
   </div>
 </section>
 
-<section class="sec" id="who">
+<section class="sec page" id="who" data-name="Founder">
   <div class="wrap who">
     <figure class="rv"><img src="assets/michael-mendoza-1x.jpg" srcset="assets/michael-mendoza-1x.jpg 816w, assets/michael-mendoza.jpg 1632w" sizes="(max-width:860px) 90vw, 32vw" alt="Michael Mendoza, founder of Dawn3" loading="lazy" data-speed="-0.05"></figure>
     <div>
@@ -225,7 +226,7 @@
   </div>
 </section>
 
-<section class="sec" id="results">
+<section class="sec page" id="results" data-name="Proof">
   <div class="wrap">
     <p class="label rv">Proof</p>
     <h2 class="h2 rv">Client results.</h2>
@@ -233,8 +234,8 @@
   </div>
 </section>
 
-<section class="sec final" id="book">
-  <div class="silk" aria-hidden="true"></div>
+<section class="sec final page" id="book" data-name="Book">
+  
   <div class="wrap">
     <h2 class="h2 laser">Find out what your page is costing you.</h2>
     <div class="cta rv d2"><a class="btn btn--lime" href="audit.html">Get a free page audit →</a><a class="btn" href="book.html">Book a 45-minute consult</a></div>
@@ -248,6 +249,7 @@
   <span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · <a href="links.html">Links</a> · © <span id="yr">2026</span></span>
 </div></footer>
 
+<div class="mcta"><a class="btn btn--lime" href="audit.html">Get a free page audit →</a></div>
 <script src="assets/site.js"></script>
 <script>
 {
