@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<title>Free page audit for Sydney clinics · Dawn3</title>
+<meta name="description" content="A free video audit of your clinic's Instagram: what a new patient sees before they book, and what to fix first. For Sydney aesthetic clinics and dental practices.">
+<link rel="canonical" href="https://dawn3studio.com/audit.html">
+<style>
+.top{padding:140px 0 70px;position:relative;overflow:hidden;isolation:isolate}
+.top .silk{position:absolute;inset:-8%;z-index:-2;background:url(assets/silk.jpg) center/cover;opacity:.4;animation:drift 28s ease-in-out infinite alternate}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,9,.2),#090909 92%)}
+@keyframes drift{0%{transform:scale(1.04) translate3d(-1.5%,-1%,0)}100%{transform:scale(1.14) translate3d(1.5%,1.5%,0)}}
+.h1{font-size:clamp(46px,7.4vw,108px);max-width:15ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.list{display:grid;gap:14px;margin-top:34px}
+.list div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--panel)}
+.list em{font:800 40px/1 var(--display);font-style:normal;color:var(--lilac)}
+.list b{display:block;font-size:18px;margin-bottom:4px}.list p{color:var(--body);font-size:15px}
+form{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--border);border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;position:sticky;top:96px;box-shadow:0 50px 120px rgba(0,0,0,.5)}
+form h2{font-size:clamp(30px,3vw,40px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq{max-width:52rem;margin-top:40px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font:700 clamp(20px,2vw,24px) var(--display)}
+summary::after{content:"+";color:var(--lime);font-family:var(--sans)}details[open] summary::after{content:"–"}
+details p{color:var(--body);margin-top:12px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}form{position:static}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap"><a class="brand" href="index.html">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="index.html#system">The system</a><a href="index.html#who">Who</a><a class="btn btn--lime btn--sm" href="book.html">Book a consult</a></nav></div></header>
+<main>
+<section class="top"><div class="silk" aria-hidden="true"></div><div class="wrap">
+  <p class="label rv">For Sydney aesthetic clinics &amp; dental practices</p>
+  <h1 class="h1 laser">See what your page is costing you in bookings.</h1>
+  <p class="lead rv d2">Send me your clinic's Instagram. I'll record a short video audit of what a new patient sees before they decide whether to book, and the first things I'd change. Free, and yours to keep.</p>
+</div></section>
+
+<section class="sec" style="border-top:0;padding-top:20px"><div class="wrap grid2">
+  <div>
+    <h2 class="h2 rv">How it works</h2>
+    <div class="list">
+      <div class="rv"><em>1</em><div><b>You send your page</b><p>Your name, clinic and Instagram handle. About a minute.</p></div></div>
+      <div class="rv d1"><em>2</em><div><b>I go through it properly</b><p>Your grid, your last month of posts, your bio and how a new patient would see you before they call.</p></div></div>
+      <div class="rv d2"><em>3</em><div><b>You get a video audit</b><p>A short screen recording: what's working, what's turning people away, what to fix first.</p></div></div>
+      <div class="rv d3"><em>4</em><div><b>A 45-minute consult, if you want one</b><p>We walk through it together and you decide if the Booked Chair System fits. No pitch deck, no pressure.</p></div></div>
+    </div>
+  </div>
+  <form id="f" class="rv" novalidate>
+    <h2>Request your audit</h2>
+    <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label></div>
+    <label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label>
+    <div class="row"><label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label><label class="field">Suburb<input id="sb" name="sb"></label></div>
+    <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
+    <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
+    <button class="btn btn--lime" type="submit">Next: pick a time →</button>
+    <p class="fine" id="err" role="alert" hidden>Please fill in your name, mobile, email, clinic and Instagram handle.</p>
+    <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your audit. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
+  </form>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="h2 rv">Fair questions</h2>
+  <div class="faq">
+    <details><summary>Is the audit actually free?</summary><p>Yes. You get the video whether or not we ever work together.</p></details>
+    <details><summary>Will the content follow AHPRA's rules?</summary><p>Every post is checked against AHPRA's advertising guidelines before it goes up. No testimonials, no outcome promises, no before-and-afters that break the rules.</p></details>
+    <details><summary>How much of my team's time does it take?</summary><p>One half-day shoot a month, and a quick approval of the month's posts.</p></details>
+    <details><summary>Who answers the enquiries?</summary><p>Your front desk. I set up the instant reply, the booking link and the follow-up script, so nothing waits until tomorrow.</p></details>
+    <details><summary>Will you send me prices by text?</summary><p>No. Pricing is covered on the consult, once we both know it's a fit.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+  const f=document.getElementById('f'),err=document.getElementById('err');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const g=id=>document.getElementById(id).value.trim();
+    if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+    err.hidden=true;
+    const q=new URLSearchParams({name:g('fn'),email:g('em'),mobile:g('mob'),clinic:g('cl'),suburb:g('sb'),ig:g('ig'),type:g('ty'),from:'audit'});
+    location.href='book.html?'+q.toString();
+  });
+}
+</script>
+</body>
+</html>
