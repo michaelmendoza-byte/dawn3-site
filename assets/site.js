@@ -72,7 +72,7 @@ document.documentElement.classList.add('js');
   var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   var U={};['r','t','m','mv','sc'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
-  var q=Math.min(devicePixelRatio||1,1.5)*.5; /* render at reduced resolution: it's soft anyway */
+  var q=Math.min(devicePixelRatio||1,1.5)*(innerWidth<720?.3:.5); /* render at reduced resolution: it's soft anyway */
   function size(){cv.width=Math.round(innerWidth*q);cv.height=Math.round(innerHeight*q);gl.viewport(0,0,cv.width,cv.height)}
   size();addEventListener('resize',size);
   var mx=.5,my=.5,tx=.5,ty=.5,mv=0;
@@ -89,7 +89,7 @@ document.documentElement.classList.add('js');
 
 /* ---------- pages: the one in view comes into focus, dots track it ---------- */
 (function(){
-  var pages=[].slice.call(document.querySelectorAll('.page'));if(!pages.length)return;
+  var pages=[].slice.call(document.querySelectorAll('.page:not([hidden])'));if(!pages.length)return;
   var nav=null;
   if(pages.length>2){nav=document.createElement('nav');nav.className='dots';nav.setAttribute('aria-label','Pages');
     pages.forEach(function(p,i){if(!p.id)p.id='p'+i;var a=document.createElement('a');a.href='#'+p.id;a.textContent=p.dataset.name||'';var ii=document.createElement('i');a.append(ii);nav.append(a)});

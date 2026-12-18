@@ -19,9 +19,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Dawn3","url":"https://dawn3studio.com/","image":"https://dawn3studio.com/og-image.png","description":"Content, posting and enquiry follow-up for Sydney aesthetic clinics and dental practices.","areaServed":"Sydney NSW","founder":{"@type":"Person","name":"Michael Mendoza"}}
@@ -54,34 +54,21 @@
 .frame .play:hover{transform:scale(1.08)}
 .frame .play::before{content:"";border-left:22px solid #0b0b0b;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 
-/* why */
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
-.prob{background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(238,237,231,.12);border-radius:22px;padding:30px 28px 34px;transition:transform .6s var(--ease),border-color .4s}
-.prob:hover{transform:translateY(-6px);border-color:#5a5860}
-.prob b{display:block;font:600 24px/1.15 var(--display);letter-spacing:-.03em;margin:18px 0 12px}
-.prob p{color:var(--body);font-size:16px}
-.prob i{font:600 15px/1 var(--display);font-style:normal;color:var(--lime)}
-@media(max-width:900px){.probs{grid-template-columns:minmax(0,1fr)}}
-
 /* how it works layout (flow styles live in site.css) */
 .sys{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
 @media(max-width:980px){.sys{grid-template-columns:minmax(0,1fr);gap:44px}.sys-head{max-width:40rem}}
 
-/* included */
-.inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:48px;border-top:1px solid var(--line)}
-.inc li{list-style:none;padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
-.inc li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);margin-top:9px;box-shadow:0 0 14px rgba(198,255,61,.6)}
-.inc b{display:block;font-size:18px}.inc span{color:var(--body);font-size:15px}
-.inc{padding:0}
-@media(max-width:760px){.inc{grid-template-columns:minmax(0,1fr)}}
 
-/* standards */
-.std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
-.std div{padding:28px 24px;border-left:1px solid var(--lime)}
-.std b{display:block;font:600 clamp(32px,3.2vw,46px)/1 var(--display);letter-spacing:-.04em;margin-bottom:12px}
-.std p{color:var(--body);font-size:15px}
-@media(max-width:900px){.std{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.std{grid-template-columns:minmax(0,1fr)}}
+/* sample audit: vertical reel frame */
+.frame.vert{aspect-ratio:9/16;max-height:min(72vh,640px);justify-self:center;width:auto}
+/* questions */
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line);padding:18px 0}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 clamp(17px,1.5vw,20px)/1.3 var(--display);letter-spacing:-.02em;min-height:28px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);color:var(--lime);font:500 18px var(--sans);transition:transform .4s var(--ease),background .3s}
+.qa details[open] summary::after{transform:rotate(45deg);background:rgba(198,255,61,.1)}
+.qa details p{color:var(--body);font-size:15.5px;margin-top:10px;max-width:38rem}
 
 /* who */
 .who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -104,7 +91,7 @@
 <body>
 <header class="hdr"><div class="wrap">
   <a class="brand" href="#top">Dawn3<span>.</span></a>
-  <nav class="nav" aria-label="Primary"><a href="#why">Why</a><a href="#system">How it works</a><a href="#who">Who</a><a class="btn btn--lime btn--sm" href="audit.html">Free audit</a></nav>
+  <nav class="nav" aria-label="Primary"><a href="#system">How it works</a><a href="#who">Who</a><a href="#questions">Questions</a><a class="btn btn--lime btn--sm" href="audit.html">Free audit</a></nav>
 </div></header>
 
 <main id="top">
@@ -143,26 +130,13 @@
   </div>
 </section>
 
-<section class="sec page" id="why" data-name="Why">
-  <div class="wrap">
-    <p class="label rv">Why</p>
-    <h2 class="h2 rv">The best clinic doesn't always get <span class="lilac">booked</span>.</h2>
-    <p class="lead rv d1">Before anyone books a consult, they look you up. Most clinics look nothing like the care they give, and the people who do reach out wait too long to hear back.</p>
-    <div class="probs">
-      <div class="prob rv"><i>01</i><b>Your page undersells you</b><p>The work in the chair is excellent. The page a new patient checks first shows old posts, stock photos and no face behind the practice.</p></div>
-      <div class="prob rv d1"><i>02</i><b>Posting stops when it gets busy</b><p>Content is the first thing to go when the books are full, and the first thing a new patient notices is missing.</p></div>
-      <div class="prob rv d2"><i>03</i><b>Enquiries go cold</b><p>A message lands at 7pm. The front desk replies tomorrow. By then they've booked with the clinic that answered first.</p></div>
-    </div>
-    <div class="cta rv"><a class="btn btn--lime" href="audit.html">See what your page is missing →</a></div>
-  </div>
-</section>
 
 <section class="sec page" id="system" data-name="How it works">
   <div class="wrap sys">
     <div class="sys-head">
       <p class="label rv">How it works</p>
       <h2 class="h2 rv">The Booked Chair <span class="lilac">System</span>.</h2>
-      <p class="lead rv d1">Four steps, each one handing off to the next. From the first time someone finds your page to the moment they sit in your chair.</p>
+      <p class="lead rv d1">Four steps, each one handing off to the next. From the first time someone finds your page to the moment they sit in your chair. One monthly engagement, and everything stays yours.</p>
       <div class="cta rv d2"><a class="btn btn--lime" href="audit.html">Start with step 1, free →</a></div>
     </div>
     <ol class="flow rv d1" aria-label="The four steps">
@@ -175,33 +149,17 @@
   </div>
 </section>
 
-<section class="sec page" id="what" data-name="Included">
-  <div class="wrap">
-    <p class="label rv">What's included</p>
-    <h2 class="h2 rv">One monthly engagement.</h2>
-    <ul class="inc">
-      <li class="rv"><div><b>A monthly half-day shoot</b><span>At your clinic, built around your schedule.</span></div></li>
-      <li class="rv d1"><div><b>Edited short-form content</b><span>Reels for Instagram, TikTok and YouTube Shorts.</span></div></li>
-      <li class="rv"><div><b>Posting, done for you</b><span>Scheduled and published after your one approval.</span></div></li>
-      <li class="rv d1"><div><b>AHPRA check on every post</b><span>No testimonials, no outcome promises, no risky before-and-afters.</span></div></li>
-      <li class="rv"><div><b>Instant reply + booking link</b><span>Set up so every DM and enquiry hears back straight away.</span></div></li>
-      <li class="rv d1"><div><b>Front-desk follow-up script</b><span>Simple messages that turn a question into a booked consult.</span></div></li>
-      <li class="rv"><div><b>Monthly review</b><span>What went out, what people responded to, what changes next.</span></div></li>
-      <li class="rv d1"><div><b>You own everything</b><span>Your accounts, your footage, your enquiries.</span></div></li>
-    </ul>
-  </div>
-</section>
 
-<section class="sec page" id="standard" data-name="Standard">
-  <div class="wrap">
-    <p class="label rv">Our standard</p>
-    <h2 class="h2 rv">What we hold ourselves to.</h2>
-    <div class="std">
-      <div class="rv"><b class="lime">1</b><p>One half-day shoot a month. Your team is back to patients by lunch.</p></div>
-      <div class="rv d1"><b>Fast</b><p>Every enquiry gets an instant reply with your booking link, day or night.</p></div>
-      <div class="rv d2"><b>AHPRA</b><p>Every post checked against the advertising guidelines before it goes up.</p></div>
-      <div class="rv d3"><b>Yours</b><p>Accounts, footage and leads stay yours. If we part ways, it all stays with you.</p></div>
+
+<section class="sec page" id="sample" data-name="Sample audit" hidden>
+  <div class="wrap sys">
+    <div class="sys-head">
+      <p class="label rv">Sample audit</p>
+      <h2 class="h2 rv">This is what <span class="lilac">step 1</span> looks like.</h2>
+      <p class="lead rv d1">A real audit of a Sydney clinic's page, the same kind you'd get. What a new patient sees, what turns them away, what to fix first.</p>
+      <div class="cta rv d2"><a class="btn btn--lime" href="audit.html">Get yours free →</a></div>
     </div>
+    <div class="frame vert rv"><video id="svid" playsinline preload="none" controls></video></div>
   </div>
 </section>
 
@@ -219,13 +177,25 @@
   </div>
 </section>
 
-<section class="sec page" id="results" data-name="Proof">
-  <div class="wrap">
-    <p class="label rv">Proof</p>
-    <h2 class="h2 rv">Client results.</h2>
-    <p class="empty rv">Our first clinic case study is in progress. We publish results only with the clinic's written consent and only with real numbers. Until then, this space stays empty. We'd rather show you nothing than something we made up.</p>
+<section class="sec page" id="questions" data-name="Questions">
+  <div class="wrap sys">
+    <div class="sys-head">
+      <p class="label rv">Questions</p>
+      <h2 class="h2 rv">Fair questions, <span class="lilac">straight answers</span>.</h2>
+      <p class="lead rv d1">Anything else, ask me on the call. If it's not a fit, I'll tell you.</p>
+      <div class="cta rv d2"><a class="btn btn--lime" href="book.html">Book a 45-minute consult →</a></div>
+    </div>
+    <div class="qa rv d1">
+      <details><summary>Do I have to be on camera?</summary><p>Not unless you want to. It works best with one person who's comfortable talking to camera, but we can build around your space, your team and your treatments.</p></details>
+      <details><summary>How much of my team's time does it take?</summary><p>One half-day shoot a month, plus a few minutes to approve the month's content. Your team is back with patients by lunch.</p></details>
+      <details><summary>What's included each month?</summary><p>The shoot, edited short-form videos, posting on a schedule, an AHPRA check on every piece, an instant reply and booking link on every enquiry, a front-desk follow-up script and a monthly review.</p></details>
+      <details><summary>Will it follow AHPRA's rules?</summary><p>Every piece is checked against AHPRA's advertising guidelines before it goes out. No testimonials, no outcome promises, no misleading before-and-afters.</p></details>
+      <details><summary>What does it cost?</summary><p>It depends on how much content you need. I'll walk you through it on the call with your audit in front of us, so the number makes sense for your clinic.</p></details>
+      <details><summary>Who owns the content and the accounts?</summary><p>You do. Your accounts, your footage and your enquiries stay with you, whatever happens.</p></details>
+    </div>
   </div>
 </section>
+
 
 <section class="sec final page" id="book" data-name="Book">
   
@@ -243,6 +213,7 @@
 </div></footer>
 
 <div class="mcta"><a class="btn btn--lime" href="audit.html">Get a free page audit →</a></div>
+<script src="assets/pixel.js"></script>
 <script src="assets/site.js"></script>
 <script>
 {
@@ -250,6 +221,9 @@
   const v=document.getElementById('vid'),p=document.getElementById('play'),t=document.getElementById('vtag'),src='assets/booked-chair.mp4';
   fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;p.hidden=false;t.textContent='The Booked Chair System · 45s'}).catch(()=>{});
   p.addEventListener('click',()=>{v.controls=true;v.play();p.hidden=true});
+  /* sample audit: drop assets/sample-audit.mp4 into the repo and the section appears */
+  const sv=document.getElementById('svid'),ss=document.getElementById('sample');
+  fetch('assets/sample-audit.mp4',{method:'HEAD'}).then(r=>{if(!r.ok)return;sv.src='assets/sample-audit.mp4';ss.hidden=false;window.dispatchEvent(new Event('d3pages'))}).catch(()=>{});
   /* hero day column fills once on load */
   const d=document.querySelector('.day');setTimeout(()=>d.classList.add('in'),400);
 }

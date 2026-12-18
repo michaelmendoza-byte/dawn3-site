@@ -8,9 +8,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <title>Book a consult · Dawn3</title>
 <meta name="description" content="Book a 45-minute consult with Michael Mendoza at Dawn3. Tuesday, Thursday and Saturday, 11am to 8pm, Sydney time.">
@@ -52,6 +52,7 @@
 </div></section>
 </main>
 <footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+<script src="assets/pixel.js"></script>
 <script src="assets/site.js"></script>
 <script>
 {
@@ -64,6 +65,8 @@
   const url=CAL_URL+'?'+p.toString();
   document.getElementById('cal-link').href=url;
   if(name){const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');}
+  /* Meta: count a confirmed booking */
+  addEventListener('message',e=>{if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Schedule')});
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);
   const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;
   s.onload=()=>{if(!window.Calendly)return;const h=document.createElement('div');h.className='calendly-inline-widget';document.getElementById('fb').remove();document.getElementById('cal').appendChild(h);Calendly.initInlineWidget({url,parentElement:h})};

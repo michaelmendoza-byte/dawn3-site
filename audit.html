@@ -8,9 +8,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <title>Free page audit for Sydney clinics · Dawn3</title>
 <meta name="description" content="A free video audit of your clinic's Instagram: what a new patient sees before they book, and what to fix first. For Sydney aesthetic clinics and dental practices.">
@@ -78,6 +78,7 @@ details p{color:var(--body);margin-top:12px}
 </div></section>
 </main>
 <footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+<script src="assets/pixel.js"></script>
 <script src="assets/site.js"></script>
 <script>
 {
@@ -87,8 +88,16 @@ details p{color:var(--body);margin-top:12px}
     const g=id=>document.getElementById(id).value.trim();
     if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
     err.hidden=true;
-    const q=new URLSearchParams({name:g('fn'),email:g('em'),mobile:g('mob'),clinic:g('cl'),ig:g('ig'),type:g('ty'),from:'audit'});
-    location.href='book.html?'+q.toString();
+    const lead={name:g('fn'),mobile:g('mob'),email:g('em'),clinic:g('cl'),instagram:g('ig'),type:g('ty'),page:location.href,at:new Date().toISOString()};
+    /* 1. save the lead before anything else, so nobody is lost if they skip booking.
+       Paste the lead-capture webhook URL (GoHighLevel inbound webhook) into LEAD_ENDPOINT to switch it on. */
+    const LEAD_ENDPOINT='';
+    if(LEAD_ENDPOINT){try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(lead)})}catch(_){}}
+    /* 2. tell Meta an audit was requested */
+    if(window.fbq)fbq('track','Lead',{content_name:'Free page audit'});
+    /* 3. straight to booking, details carried over */
+    const q=new URLSearchParams({name:lead.name,email:lead.email,mobile:lead.mobile,clinic:lead.clinic,ig:lead.instagram,type:lead.type,from:'audit'});
+    setTimeout(()=>{location.href='book.html?'+q.toString()},250);
   });
 }
 </script>
