@@ -41,9 +41,6 @@
   <div>
     <div class="facts rv">
       <div><span>Length</span><b>45 minutes</b></div>
-      <div><span>Days</span><b>Tue, Thu, Sat</b></div>
-      <div><span>Hours</span><b>11am to 8pm, Sydney</b></div>
-      <div><span>With</span><b>Michael Mendoza</b></div>
       <div><span>Cost</span><b>Free</b></div>
     </div>
     <p class="fine rv d1" style="margin-top:18px">You'll get a confirmation and a reminder by email. Need to move it? Use the link in your confirmation.</p>
@@ -56,12 +53,14 @@
 <script src="assets/site.js"></script>
 <script>
 {
-  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney. */
+  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney, 1 day minimum notice, 6 booking questions. */
   const CAL_URL='https://calendly.com/michaelmendoza-dawn3studio/clinic-consult-45-min';
   const q=new URLSearchParams(location.search),name=q.get('name')||'',email=q.get('email')||'';
-  const notes=[q.get('clinic')&&('Clinic: '+q.get('clinic')),q.get('suburb')&&('Suburb: '+q.get('suburb')),q.get('ig')&&('Instagram: '+q.get('ig')),q.get('type')&&('Type: '+q.get('type')),q.get('mobile')&&('Mobile: '+q.get('mobile'))].filter(Boolean).join(' | ');
+  /* Prefill the booking questions from the audit form: a1 clinic, a2 Instagram, a3 mobile (as +61). */
+  const mob=(q.get('mobile')||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
   const p=new URLSearchParams({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d'});
-  if(name)p.set('name',name);if(email)p.set('email',email);if(notes)p.set('a1',notes);
+  if(name)p.set('name',name);if(email)p.set('email',email);
+  if(q.get('clinic'))p.set('a1',q.get('clinic'));if(q.get('ig'))p.set('a2',q.get('ig'));if(mob)p.set('a3',mob);
   const url=CAL_URL+'?'+p.toString();
   document.getElementById('cal-link').href=url;
   if(name){const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');}
