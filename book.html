@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<title>Book a consult · Dawn3</title>
+<meta name="description" content="Book a 45-minute consult with Michael Mendoza at Dawn3. Tuesday, Thursday and Saturday, 11am to 8pm, Sydney time.">
+<link rel="preconnect" href="https://calendly.com">
+<link rel="canonical" href="https://dawn3studio.com/book.html">
+<style>
+.top{padding:130px 0 40px}
+.h1{font-size:clamp(40px,5.6vw,80px);max-width:16ch;font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:start;padding-bottom:100px}
+.facts{display:grid;gap:0;border-top:1px solid var(--line);margin-top:10px}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.facts span{color:var(--label)}.facts b{text-align:right}
+.cal{min-height:700px;border-radius:26px;overflow:hidden;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(238,237,231,.14)}
+.cal{position:relative}
+.cal [hidden]{display:none!important}
+.cal iframe{position:relative;display:block;width:100%;height:700px;min-width:300px;border:0}
+.fb{position:absolute;inset:0;padding:36px;display:grid;gap:16px;place-content:center;text-align:center;color:var(--label)}
+.fb i{width:28px;height:28px;margin:0 auto;border-radius:50%;border:2px solid rgba(238,237,231,.18);border-top-color:var(--lime);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hi{color:var(--lilac)}
+#df{padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+#df h2{font-size:clamp(28px,3vw,38px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.cal.step1,.cal.done{min-height:0}
+#done{padding:clamp(24px,3.2vw,40px);display:grid;gap:18px}
+#done h2{font-size:clamp(28px,3vw,40px)}
+#done .tick{width:46px;height:46px;border-radius:50%;display:grid;place-content:center;background:var(--lime);color:#090909;font:700 22px/1 var(--sans)}
+#done .vwrap{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(238,237,231,.14)}
+#done video{width:100%;display:block}
+#done .nxt{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin:0}
+#done .nxt li{color:var(--body);padding-left:22px;position:relative;list-style:none}
+#done .nxt li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--lilac)}
+#wa{display:inline-flex;align-items:center;gap:10px;justify-self:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>.cal{order:-1}.top{padding:110px 0 24px}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap"><a class="brand" href="index.html">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="index.html#system">How it works</a><a href="index.html#who">Who</a><a class="btn btn--lime btn--sm" href="book.html">Book a consult</a></nav></div></header>
+<main>
+<section class="top"><div class="wrap">
+  <p class="label rv">Book a consult</p>
+  <h1 class="h1 laser">Let's see if your chair should be fuller.</h1>
+  <p class="lead rv d2" id="greet">A 45-minute call with Michael. We look at your page, your enquiries and your calendar, and I tell you plainly whether the Booked Chair System fits.</p>
+</div></section>
+<section><div class="wrap grid2">
+  <div>
+    <div class="facts rv">
+      <div><span>Length</span><b>45 minutes</b></div>
+      <div><span>Cost</span><b>Free</b></div>
+    </div>
+    <p class="fine rv d1" style="margin-top:18px">You'll get a confirmation and a reminder by email. Need to move it? Use the link in your confirmation.</p>
+  </div>
+  <div class="cal" id="cal">
+    <form id="df" novalidate hidden>
+      <p class="label">Step 1 of 2</p>
+      <h2>Your details, then pick a time</h2>
+      <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label></div>
+      <label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label>
+      <label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label>
+      <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
+      <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
+      <button class="btn btn--lime" type="submit">See available times →</button>
+      <p class="fine" id="err" role="alert" hidden>Please fill in your name, mobile, email, clinic and Instagram handle.</p>
+      <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your consult. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+    <div id="done" hidden>
+      <span class="tick" aria-hidden="true">&#10003;</span>
+      <p class="label">You're booked</p>
+      <h2 id="donet">You're in. Here's what happens next.</h2>
+      <p class="lead" id="donel">The invite and a Google Meet link are in your inbox, and you'll get a reminder the day before and an hour before.</p>
+      <div class="vwrap" id="vwrap" hidden><video id="dvid" controls playsinline preload="metadata"></video></div>
+      <ul class="nxt">
+        <li>Have a rough number in mind: new patients a month right now.</li>
+        <li>Know who posts for the clinic today, even if that's nobody.</li>
+        <li>No prep beyond that. I'll have your page open.</li>
+      </ul>
+      <a class="btn btn--lime" id="wa" href="#" hidden rel="noopener">Message me on WhatsApp</a>
+      <p class="fine" id="waf" hidden>Quickest way to reach me before the call.</p>
+    </div>
+    <div class="fb" id="fb" role="status" hidden><i aria-hidden="true"></i><span>Loading available times…</span></div><iframe id="calf" title="Pick a day and time for your consult" hidden></iframe></div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+<script src="assets/pixel.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney, 1 day minimum notice, 6 booking questions.
+     Everyone gives their details first (audit form, or the short step on this page), so every lead and mobile is in GoHighLevel before they pick a time.
+     Then the calendar opens in this same box: day, time and questions, no second link. */
+  const CAL_URL='https://calendly.com/michaelmendoza-dawn3studio/clinic-consult-45-min';
+  const LEAD_ENDPOINT='https://services.leadconnectorhq.com/hooks/ugD55zfwCQswuUUWB8IV/webhook-trigger/ce8f9ca6-7633-404f-a045-dcbc9e01f9b2';
+  const q=new URLSearchParams(location.search),box=document.getElementById('cal'),f=document.getElementById('calf'),df=document.getElementById('df'),fb=document.getElementById('fb');
+  const enc=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  const greet=(name,text)=>{const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,text)};
+  const showCal=d=>{
+    lastName=d.name||lastName;
+    /* a1 clinic, a2 Instagram, a3 mobile (as +61) prefill the booking questions. encodeURIComponent so a space stays a space inside Calendly. */
+    const mob=(d.mobile||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
+    df.hidden=true;box.classList.remove('step1');fb.hidden=false;f.hidden=false;
+    f.addEventListener('load',()=>fb.remove(),{once:true});
+    f.src=CAL_URL+'?'+enc({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d',name:d.name,email:d.email,a1:d.clinic,a2:d.ig,a3:mob})+'&embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline';
+  };
+  addEventListener('message',e=>{
+    if(e.origin!=='https://calendly.com'||!e.data)return;
+    if(e.data.event==='calendly.page_height'){const h=parseInt(e.data.payload&&e.data.payload.height,10);if(h>300)f.style.height=h+'px'}
+    /* Meta: count a confirmed booking */
+    if(e.data.event==='calendly.event_scheduled'){if(window.fbq)fbq('track','Schedule');showDone()}
+  });
+  /* Booked: the calendar box becomes the welcome step. No redirect, no second link.
+     WA_NUMBER: WhatsApp in full international form, digits only (e.g. 61400000000). Empty = button stays hidden.
+     The welcome video shows by itself once assets/consult-welcome.mp4 is in the repo. */
+  const WA_NUMBER='';
+  let booked=false,lastName='';
+  const showDone=()=>{
+    if(booked)return;booked=true;
+    const dn=document.getElementById('done');
+    f.hidden=true;df.hidden=true;box.classList.add('done');dn.hidden=false;
+    const who=lastName||(document.getElementById('greet').textContent.match(/Thanks, ([^.]+)\./)||[])[1];
+    if(who)document.getElementById('donet').textContent="You're in, "+who+". Here's what happens next.";
+    if(WA_NUMBER){
+      const w=document.getElementById('wa');
+      w.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Hi Michael, I just booked a consult with Dawn3.");
+      w.hidden=false;document.getElementById('waf').hidden=false;
+    }
+    const v=document.getElementById('dvid'),src='assets/consult-welcome.mp4';
+    fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;document.getElementById('vwrap').hidden=false}).catch(()=>{});
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  const d={name:q.get('name')||'',email:q.get('email')||'',mobile:q.get('mobile')||'',clinic:q.get('clinic')||'',ig:q.get('ig')||''};
+  if(d.name&&d.email&&d.mobile){
+    greet(d.name,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');
+    showCal(d);
+  }else{
+    df.hidden=false;box.classList.add('step1');
+    df.addEventListener('submit',e=>{
+      e.preventDefault();
+      const g=id=>document.getElementById(id).value.trim(),err=document.getElementById('err');
+      if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+      const n={name:g('fn'),email:g('em'),mobile:g('mob'),clinic:g('cl'),ig:g('ig')};
+      const body=new URLSearchParams({first_name:n.name,phone:n.mobile,email:n.email,company_name:n.clinic,instagram:n.ig,clinic_type:g('ty'),source:'website',form:'book-consult',page:location.href,utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',submitted_at:new Date().toISOString()});
+      try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
+      if(window.fbq)fbq('track','Lead',{content_name:'Consult booking'});
+      greet(n.name,'Now pick a day and time that suits you.');
+      showCal(n);box.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
+  /* ?booked=1 shows the welcome step straight away (used for testing and for the email link back) */
+  if(q.get('booked')==='1')showDone();
+}
+</script>
+</body>
+</html>
