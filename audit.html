@@ -54,8 +54,8 @@ details p{color:var(--body);margin-top:12px}
   </div>
   <form id="f" class="rv" novalidate>
     <h2>Request your audit</h2>
-    <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label></div>
-    <label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label>
+    <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Last name<input id="ln" name="ln" required autocomplete="family-name"></label></div>
+    <div class="row"><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label><label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label></div>
     <label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label>
     <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
     <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
@@ -86,22 +86,22 @@ details p{color:var(--body);margin-top:12px}
   f.addEventListener('submit',e=>{
     e.preventDefault();
     const g=id=>document.getElementById(id).value.trim();
-    if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+    if(!g('fn')||!g('ln')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
     err.hidden=true;
-    const lead={name:g('fn'),mobile:g('mob'),email:g('em'),clinic:g('cl'),instagram:g('ig'),type:g('ty'),page:location.href,at:new Date().toISOString()};
+    const lead={name:g('fn'),last:g('ln'),mobile:g('mob'),email:g('em'),clinic:g('cl'),instagram:g('ig'),type:g('ty'),page:location.href,at:new Date().toISOString()};
     /* 1. save the lead in GoHighLevel before anything else, so nobody is lost if they skip booking.
        LEAD_ENDPOINT = the inbound webhook URL of the GHL workflow "Website · Clinic audit lead".
        Sent form-encoded with keepalive so it survives the jump to the booking page. */
     const LEAD_ENDPOINT='https://services.leadconnectorhq.com/hooks/ugD55zfwCQswuUUWB8IV/webhook-trigger/ce8f9ca6-7633-404f-a045-dcbc9e01f9b2';
     if(LEAD_ENDPOINT){
       const u=new URLSearchParams(location.search);
-      const body=new URLSearchParams({first_name:lead.name,phone:lead.mobile,email:lead.email,company_name:lead.clinic,instagram:lead.instagram,clinic_type:lead.type,source:'website',form:'clinic-audit',page:lead.page,utm_source:u.get('utm_source')||'',utm_campaign:u.get('utm_campaign')||'',submitted_at:lead.at});
+      const body=new URLSearchParams({first_name:lead.name,last_name:lead.last,phone:lead.mobile,email:lead.email,company_name:lead.clinic,instagram:lead.instagram,clinic_type:lead.type,source:'website',form:'clinic-audit',page:lead.page,utm_source:u.get('utm_source')||'',utm_campaign:u.get('utm_campaign')||'',submitted_at:lead.at});
       try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
     }
     /* 2. tell Meta an audit was requested */
     if(window.fbq)fbq('track','Lead',{content_name:'Free page audit'});
     /* 3. straight to booking, details carried over */
-    const q=new URLSearchParams({name:lead.name,email:lead.email,mobile:lead.mobile,clinic:lead.clinic,ig:lead.instagram,type:lead.type,from:'audit'});
+    const q=new URLSearchParams({name:lead.name,last:lead.last,email:lead.email,mobile:lead.mobile,clinic:lead.clinic,ig:lead.instagram,type:lead.type,from:'audit'});
     setTimeout(()=>{location.href='book.html?'+q.toString()},250);
   });
 }

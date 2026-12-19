@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <title>Book a consult · Dawn3</title>
 <meta name="description" content="Book a 45-minute consult with Michael Mendoza at Dawn3. Tuesday, Thursday and Saturday, 11am to 8pm, Sydney time.">
-<link rel="preconnect" href="https://calendly.com">
+<link rel="preconnect" href="https://api.leadconnectorhq.com">
+<link rel="preconnect" href="https://link.msgsndr.com">
 <link rel="canonical" href="https://dawn3studio.com/book.html">
 <style>
 .top{padding:130px 0 40px}
@@ -62,14 +63,14 @@
       <div><span>Length</span><b>45 minutes</b></div>
       <div><span>Cost</span><b>Free</b></div>
     </div>
-    <p class="fine rv d1" style="margin-top:18px">You'll get a confirmation and a reminder by email. Need to move it? Use the link in your confirmation.</p>
+    <p class="fine rv d1" style="margin-top:18px">You'll get a confirmation by email, then a text the day before and an hour before. Need to move it? Use the link in your confirmation.</p>
   </div>
   <div class="cal" id="cal">
     <form id="df" novalidate hidden>
       <p class="label">Step 1 of 2</p>
       <h2>Your details, then pick a time</h2>
-      <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label></div>
-      <label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label>
+      <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Last name<input id="ln" name="ln" required autocomplete="family-name"></label></div>
+      <div class="row"><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label><label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label></div>
       <label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label>
       <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
       <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
@@ -97,31 +98,43 @@
 <footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
 <script src="assets/pixel.js"></script>
 <script src="assets/site.js"></script>
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <script>
 {
-  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney, 1 day minimum notice, 6 booking questions.
-     Everyone gives their details first (audit form, or the short step on this page), so every lead and mobile is in GoHighLevel before they pick a time.
-     Then the calendar opens in this same box: day, time and questions, no second link. */
-  const CAL_URL='https://calendly.com/michaelmendoza-dawn3studio/clinic-consult-45-min';
+  /* Booking engine: GoHighLevel calendar "Dawn3 · Clinic consult (45 min)" (id 0njE7tfaVyYggfNlZafE).
+     45 min, Tue/Thu/Sat 11am-8pm Sydney, 24 hours minimum notice, books up to 60 days out.
+     Everyone gives their details first (audit form, or the short step on this page), so every lead and
+     mobile is in GoHighLevel before they pick a time. Then the calendar opens in this same box:
+     day, time and the last details, no second link, no second page. */
+  const CAL_ID='0njE7tfaVyYggfNlZafE';
+  const CAL_URL='https://api.leadconnectorhq.com/widget/booking/'+CAL_ID;
+  const GHL_ORIGIN='https://api.leadconnectorhq.com';
   const LEAD_ENDPOINT='https://services.leadconnectorhq.com/hooks/ugD55zfwCQswuUUWB8IV/webhook-trigger/ce8f9ca6-7633-404f-a045-dcbc9e01f9b2';
   const q=new URLSearchParams(location.search),box=document.getElementById('cal'),f=document.getElementById('calf'),df=document.getElementById('df'),fb=document.getElementById('fb');
+  const inFrame=(()=>{try{return window.parent!==window}catch(_){return true}})();
   const enc=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  const phone=v=>(v||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
   const greet=(name,text)=>{const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,text)};
   const showCal=d=>{
     lastName=d.name||lastName;
-    /* a1 clinic, a2 Instagram, a3 mobile (as +61) prefill the booking questions. encodeURIComponent so a space stays a space inside Calendly. */
-    const mob=(d.mobile||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
+    /* GoHighLevel prefills its own details step from these, so nobody retypes what they just gave us. */
     df.hidden=true;box.classList.remove('step1');fb.hidden=false;f.hidden=false;
-    f.addEventListener('load',()=>fb.remove(),{once:true});
-    f.src=CAL_URL+'?'+enc({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d',name:d.name,email:d.email,a1:d.clinic,a2:d.ig,a3:mob})+'&embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline';
+    f.addEventListener('load',()=>{if(fb.parentNode)fb.remove()},{once:true});
+    f.id=CAL_ID+'_'+Date.now();
+    f.src=CAL_URL+'?'+enc({first_name:d.name,last_name:d.last,email:d.email,phone:phone(d.mobile)});
   };
+  /* Height from the widget (its own resize script plus this fallback), and the booked signal from the
+     confirmation page loading inside the frame. */
   addEventListener('message',e=>{
-    if(e.origin!=='https://calendly.com'||!e.data)return;
-    if(e.data.event==='calendly.page_height'){const h=parseInt(e.data.payload&&e.data.payload.height,10);if(h>300)f.style.height=h+'px'}
-    /* Meta: count a confirmed booking */
-    if(e.data.event==='calendly.event_scheduled'){if(window.fbq)fbq('track','Schedule');showDone()}
+    if(!e.data)return;
+    if(e.origin===location.origin&&e.data.dawn3==='booked'){showDone();return}
+    if(e.origin!==GHL_ORIGIN)return;
+    let h=0,d=e.data;
+    if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d={}}}
+    if(d&&typeof d==='object')h=parseInt(d.height||(d.payload&&d.payload.height)||0,10);
+    if(h>400)f.style.height=h+'px';
   });
-  /* Booked: the calendar box becomes the welcome step. No redirect, no second link.
+  /* Booked: the calendar box becomes the welcome step. No redirect away, no second link.
      WA_NUMBER: WhatsApp in full international form, digits only (e.g. 61400000000). Empty = button stays hidden.
      The welcome video shows by itself once assets/consult-welcome.mp4 is in the repo. */
   const WA_NUMBER='';
@@ -129,8 +142,9 @@
   const showDone=()=>{
     if(booked)return;booked=true;
     const dn=document.getElementById('done');
-    f.hidden=true;df.hidden=true;box.classList.add('done');dn.hidden=false;
-    const who=lastName||(document.getElementById('greet').textContent.match(/Thanks, ([^.]+)\./)||[])[1];
+    f.hidden=true;df.hidden=true;if(fb.parentNode)fb.remove();box.classList.add('done');dn.hidden=false;
+    if(window.fbq)fbq('track','Schedule');
+    const who=lastName||q.get('name')||(document.getElementById('greet').textContent.match(/Thanks, ([^.]+)\./)||[])[1];
     if(who)document.getElementById('donet').textContent="You're in, "+who+". Here's what happens next.";
     if(WA_NUMBER){
       const w=document.getElementById('wa');
@@ -141,26 +155,31 @@
     fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;document.getElementById('vwrap').hidden=false}).catch(()=>{});
     box.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  const d={name:q.get('name')||'',email:q.get('email')||'',mobile:q.get('mobile')||'',clinic:q.get('clinic')||'',ig:q.get('ig')||''};
-  if(d.name&&d.email&&d.mobile){
-    greet(d.name,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');
-    showCal(d);
+  /* The calendar's confirmation sends the visitor to book.html?booked=1 inside the frame.
+     Tell the page around it, and show the welcome step here too so the box is never blank. */
+  if(q.get('booked')==='1'){
+    if(inFrame){try{window.parent.postMessage({dawn3:'booked'},location.origin)}catch(_){}}
+    showDone();
   }else{
-    df.hidden=false;box.classList.add('step1');
-    df.addEventListener('submit',e=>{
-      e.preventDefault();
-      const g=id=>document.getElementById(id).value.trim(),err=document.getElementById('err');
-      if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
-      const n={name:g('fn'),email:g('em'),mobile:g('mob'),clinic:g('cl'),ig:g('ig')};
-      const body=new URLSearchParams({first_name:n.name,phone:n.mobile,email:n.email,company_name:n.clinic,instagram:n.ig,clinic_type:g('ty'),source:'website',form:'book-consult',page:location.href,utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',submitted_at:new Date().toISOString()});
-      try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
-      if(window.fbq)fbq('track','Lead',{content_name:'Consult booking'});
-      greet(n.name,'Now pick a day and time that suits you.');
-      showCal(n);box.scrollIntoView({behavior:'smooth',block:'start'});
-    });
+    const d={name:q.get('name')||'',last:q.get('last')||'',email:q.get('email')||'',mobile:q.get('mobile')||'',clinic:q.get('clinic')||'',ig:q.get('ig')||''};
+    if(d.name&&d.email&&d.mobile){
+      greet(d.name,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');
+      showCal(d);
+    }else{
+      df.hidden=false;box.classList.add('step1');
+      df.addEventListener('submit',e=>{
+        e.preventDefault();
+        const g=id=>document.getElementById(id).value.trim(),err=document.getElementById('err');
+        if(!g('fn')||!g('ln')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+        const n={name:g('fn'),last:g('ln'),email:g('em'),mobile:g('mob'),clinic:g('cl'),ig:g('ig')};
+        const body=new URLSearchParams({first_name:n.name,last_name:n.last,phone:n.mobile,email:n.email,company_name:n.clinic,instagram:n.ig,clinic_type:g('ty'),source:'website',form:'book-consult',page:location.href,utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',submitted_at:new Date().toISOString()});
+        try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
+        if(window.fbq)fbq('track','Lead',{content_name:'Consult booking'});
+        greet(n.name,'Now pick a day and time that suits you.');
+        showCal(n);box.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }
   }
-  /* ?booked=1 shows the welcome step straight away (used for testing and for the email link back) */
-  if(q.get('booked')==='1')showDone();
 }
 </script>
 </body>
