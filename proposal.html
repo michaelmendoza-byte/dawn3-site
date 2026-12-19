@@ -79,14 +79,14 @@ ul,ol{margin:0;padding-left:18px;display:grid;gap:4px}
   <div class="two">
     <section class="box" id="planBox">
       <h2 id="planName">The Chair</h2>
-      <p class="price" id="planPrice">$3,500<small> /mo</small></p>
-      <p class="fine" id="planThen" style="margin:6px 0 10px">for the first 6 months, then $4,500/mo</p>
+      <p class="price" id="planPrice">$3,500<small> /mo + GST</small></p>
+      <p class="fine" id="planThen" style="margin:6px 0 10px">for the first 6 months, then $4,500/mo + GST</p>
       <ul id="planList"></ul>
     </section>
     <section class="box">
       <h2>Your first month</h2>
       <ol>
-        <li>Say yes and pay the first month. Payment link sent the same day.</li>
+        <li>Say yes and I'll send the first month's invoice the same day. Pay by bank transfer or EFTPOS.</li>
         <li>Shoot day at your clinic: <b data-f="s" contenteditable>[date]</b>, half a day.</li>
         <li>Your month of content ready to approve within 7 days.</li>
         <li>Posting starts the day you approve.</li>
@@ -107,7 +107,7 @@ ul,ol{margin:0;padding-left:18px;display:grid;gap:4px}
 
   <section>
     <h2>The fine print</h2>
-    <p class="fine">Prices in AUD, paid monthly in advance. 6-month minimum, then month to month with 30 days' notice. One round of changes on each reel is included. Every piece is checked against AHPRA's advertising guidelines before it goes out. We don't promise patient numbers; we promise the work, on time. You own your accounts, your footage and your enquiries.</p>
+    <p class="fine">Prices in AUD plus GST, invoiced monthly in advance and paid by bank transfer or EFTPOS. 6-month minimum, then month to month with 30 days' notice. One round of changes on each reel is included. Every piece is checked against AHPRA's advertising guidelines before it goes out. We don't promise patient numbers; we promise the work, on time. You own your accounts, your footage and your enquiries.</p>
   </section>
 
   <footer class="sign">
@@ -128,9 +128,9 @@ ul,ol{margin:0;padding-left:18px;display:grid;gap:4px}
   var chair=['One half-day shoot a month','18 reels and 15 photos, edited','Posted for you, one approval a month','80% your team on camera, 20% animated explainers','AHPRA check on every piece','Instant reply and booking link on every DM, plus a front-desk script','Monthly review'];
   var plans={
     cut:{n:'The Cut',p:'$2,900',t:'6-month minimum',l:['One 2-hour shoot a month','8 reels, edited','Files delivered to a shared folder','AHPRA check on every piece','You post and handle enquiries']},
-    chair:{n:'The Chair',p:'$3,500',t:'for the first 6 months, then $4,500/mo',l:chair},
+    chair:{n:'The Chair',p:'$3,500',t:'for the first 6 months, then $4,500/mo + GST',l:chair},
     founding:{n:'The Chair · founding',p:'$2,500',t:'for 6 months (founding price)',l:chair},
-    full:{n:'Full Chair',p:'$7,500',t:'plus ad spend paid to Meta, from $1,500/mo',l:['Everything in The Chair','A second shoot each month for ad creative','Meta ads run for you','Speed-to-lead follow-up run for you','Booking page built and hosted, set-up included']}
+    full:{n:'Full Chair',p:'$7,500',t:'plus ad spend paid to Meta, from $1,500/mo + GST',l:['Everything in The Chair','A second shoot each month for ad creative','Meta ads run for you','Speed-to-lead follow-up run for you','Booking page built and hosted, set-up included']}
   };
   var k=(q.get('p')||'chair').toLowerCase();if(!plans[k])k='chair';var pl=plans[k];
   document.getElementById('planName').textContent=pl.n;
