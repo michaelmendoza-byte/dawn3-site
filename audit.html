@@ -59,9 +59,10 @@ details p{color:var(--body);margin-top:12px}
     <label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label>
     <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
     <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
+    <label class="field">New patients a month right now<select id="np" name="np" required><option value="">Pick the closest</option><option>Under 10</option><option>10 to 25</option><option>25 to 50</option><option>50+</option><option>Not sure</option></select></label>
     <button class="btn btn--lime" type="submit">Get my free audit →</button>
     <p class="micro">Next you pick a consult time. Your audit video is yours either way.</p>
-    <p class="fine" id="err" role="alert" hidden>Please fill in your name, mobile, email, clinic and Instagram handle.</p>
+    <p class="fine" id="err" role="alert" hidden>Please fill in every field, including how many new patients you see a month.</p>
     <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your audit. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
   </form>
 </div></section>
@@ -86,16 +87,16 @@ details p{color:var(--body);margin-top:12px}
   f.addEventListener('submit',e=>{
     e.preventDefault();
     const g=id=>document.getElementById(id).value.trim();
-    if(!g('fn')||!g('ln')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+    if(!g('fn')||!g('ln')||!g('mob')||!g('em')||!g('cl')||!g('ig')||!g('np')){err.hidden=false;return}
     err.hidden=true;
-    const lead={name:g('fn'),last:g('ln'),mobile:g('mob'),email:g('em'),clinic:g('cl'),instagram:g('ig'),type:g('ty'),page:location.href,at:new Date().toISOString()};
+    const lead={name:g('fn'),last:g('ln'),mobile:g('mob'),email:g('em'),clinic:g('cl'),instagram:g('ig'),type:g('ty'),newpatients:g('np'),page:location.href,at:new Date().toISOString()};
     /* 1. save the lead in GoHighLevel before anything else, so nobody is lost if they skip booking.
        LEAD_ENDPOINT = the inbound webhook URL of the GHL workflow "Website · Clinic audit lead".
        Sent form-encoded with keepalive so it survives the jump to the booking page. */
     const LEAD_ENDPOINT='https://services.leadconnectorhq.com/hooks/ugD55zfwCQswuUUWB8IV/webhook-trigger/ce8f9ca6-7633-404f-a045-dcbc9e01f9b2';
     if(LEAD_ENDPOINT){
       const u=new URLSearchParams(location.search);
-      const body=new URLSearchParams({first_name:lead.name,last_name:lead.last,phone:lead.mobile,email:lead.email,company_name:lead.clinic,instagram:lead.instagram,clinic_type:lead.type,source:'website',form:'clinic-audit',page:lead.page,utm_source:u.get('utm_source')||'',utm_campaign:u.get('utm_campaign')||'',submitted_at:lead.at});
+      const body=new URLSearchParams({first_name:lead.name,last_name:lead.last,phone:lead.mobile,email:lead.email,company_name:lead.clinic,instagram:lead.instagram,clinic_type:lead.type,new_patients:lead.newpatients,source:'website',form:'clinic-audit',page:lead.page,utm_source:u.get('utm_source')||'',utm_campaign:u.get('utm_campaign')||'',submitted_at:lead.at});
       try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
     }
     /* 2. tell Meta an audit was requested */
