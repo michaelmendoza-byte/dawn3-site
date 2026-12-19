@@ -15,7 +15,6 @@
 <title>Book a consult · Dawn3</title>
 <meta name="description" content="Book a 45-minute consult with Michael Mendoza at Dawn3. Tuesday, Thursday and Saturday, 11am to 8pm, Sydney time.">
 <link rel="preconnect" href="https://calendly.com">
-<link rel="preconnect" href="https://assets.calendly.com">
 <link rel="canonical" href="https://dawn3studio.com/book.html">
 <style>
 .top{padding:130px 0 40px}
@@ -25,11 +24,11 @@
 .facts div{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
 .facts span{color:var(--label)}.facts b{text-align:right}
 .cal{min-height:700px;border-radius:26px;overflow:hidden;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(238,237,231,.14)}
-.cal .calendly-inline-widget{min-height:700px;min-width:300px}
-.fb{padding:36px;display:grid;gap:16px;place-content:center;min-height:700px;text-align:center;color:var(--label)}
+.cal{position:relative}
+.cal iframe{position:relative;display:block;width:100%;height:700px;min-width:300px;border:0}
+.fb{position:absolute;inset:0;padding:36px;display:grid;gap:16px;place-content:center;text-align:center;color:var(--label)}
 .fb i{width:28px;height:28px;margin:0 auto;border-radius:50%;border:2px solid rgba(238,237,231,.18);border-top-color:var(--lime);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fb a{color:var(--lime)}
 .hi{color:var(--lilac)}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>.cal{order:-1}.top{padding:110px 0 24px}}
 </style>
@@ -50,7 +49,7 @@
     </div>
     <p class="fine rv d1" style="margin-top:18px">You'll get a confirmation and a reminder by email. Need to move it? Use the link in your confirmation.</p>
   </div>
-  <div class="cal" id="cal"><div class="fb" id="fb" role="status"><i aria-hidden="true"></i><span>Loading available times…</span></div></div>
+  <div class="cal" id="cal"><div class="fb" id="fb" role="status"><i aria-hidden="true"></i><span>Loading available times…</span></div><iframe id="calf" title="Pick a day and time for your consult" loading="eager"></iframe></div>
 </div></section>
 </main>
 <footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
@@ -70,13 +69,11 @@
   if(name){const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');}
   /* Meta: count a confirmed booking */
   addEventListener('message',e=>{if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Schedule')});
-  const l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);
-  const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;
-  /* The day and time picker shows straight away, starting from the first open day. The frame grows to fit each step (times, then questions). */
-  const fail=()=>{const f=document.getElementById('fb');if(f){f.textContent='';const a=document.createElement('a');a.href=url;a.textContent='Calendar didn\'t load. Tap here to pick a time.';f.append(a)}};
-  s.onerror=fail;
-  s.onload=()=>{if(!window.Calendly)return fail();const h=document.createElement('div');h.className='calendly-inline-widget';document.getElementById('fb').remove();document.getElementById('cal').appendChild(h);Calendly.initInlineWidget({url,parentElement:h,resize:true})};
-  document.head.appendChild(s);
+  /* The calendar is built straight into this page (no outside script, no second link). Day picker, times and the questions all happen inside this one frame, which grows to fit each step. */
+  const f=document.getElementById('calf');
+  f.src=url+'&embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline';
+  f.addEventListener('load',()=>{const b=document.getElementById('fb');if(b)b.remove()});
+  addEventListener('message',e=>{if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.page_height')return;const h=parseInt(e.data.payload&&e.data.payload.height,10);if(h>300)f.style.height=h+'px'});
 }
 </script>
 </body>
