@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<title>Proposal · Dawn3</title>
+<!--
+  How to use (Michael):
+  1. Open dawn3studio.com/proposal.html?c=Clinic%20Name&n=First%20name&p=founding&s=2027-01-14
+     p = founding | cut | chair | full   ·   s = first shoot date (optional)
+  2. Click any text with a dotted underline to change it (the three findings, the dates).
+  3. Print > Save as PDF (A4, "Background graphics" on). Or send the link itself.
+-->
+<style>
+html{background:#090909}
+body{font-size:15px;line-height:1.5}
+.sheet{width:min(210mm,100%);min-height:297mm;margin:28px auto;padding:16mm 15mm 14mm;background:#0D0C12;border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font:700 22px var(--display);letter-spacing:-.03em}.brand span{color:var(--lime)}
+.meta{text-align:right;font-size:13px;color:var(--label)}
+h1{font-size:34px;font-weight:600}
+h2{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--label);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+h2::before{content:"";width:18px;height:1px;background:var(--lime)}
+p,li{color:var(--body)}
+ul,ol{margin:0;padding-left:18px;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:#141319}
+.price{font:600 34px/1 var(--display);letter-spacing:-.03em;color:var(--fg)}
+.price small{font:500 13px var(--sans);letter-spacing:0;color:var(--label)}
+.found{border-color:rgba(198,255,61,.6)}
+.found b,.lime{color:var(--lime)}
+[contenteditable]{outline:none;border-bottom:1px dotted rgba(213,199,255,.45)}
+[contenteditable]:focus{border-bottom-color:var(--lilac);background:rgba(213,199,255,.06)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.sign div{border-bottom:1px solid var(--border);height:46px;font-size:12px;color:var(--label);display:flex;align-items:flex-end;padding-bottom:4px}
+.fine{font-size:12px}
+.tools{width:min(210mm,100%);margin:20px auto 0;display:flex;gap:10px;flex-wrap:wrap;padding:0 var(--gut)}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#0D0C12;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{margin:0;border:0;border-radius:0;width:210mm;height:297mm;min-height:0;overflow:hidden}
+  .tools{display:none}
+  [contenteditable]{border-bottom:0}
+}
+@media(max-width:640px){.sheet{padding:22px 18px;margin:0;border-radius:0;min-height:0}.two,.sign{grid-template-columns:1fr}.head{flex-direction:column}.meta{text-align:left}}
+</style>
+</head>
+<body>
+<div class="tools"><button class="btn btn--lime btn--sm" id="print">Save as PDF</button><span class="fine" style="align-self:center">Click any dotted text to edit before saving.</span></div>
+
+<article class="sheet">
+  <header class="head">
+    <div><p class="brand">Dawn3<span>.</span></p><p class="fine">Michael Mendoza · Dawn3 Studio · dawn3studio.com</p></div>
+    <div class="meta"><p>Prepared for <b data-f="n" contenteditable>[First name]</b></p><p data-f="date" contenteditable></p><p>Valid for 14 days</p></div>
+  </header>
+
+  <div>
+    <h1><span data-f="c" contenteditable>[Clinic]</span>: the Booked Chair System</h1>
+    <p style="margin-top:8px">One shoot a month at your clinic, the month's content posted for you, and every enquiry answered fast, so the people who find you end up in your chair.</p>
+  </div>
+
+  <section>
+    <h2>Where your page is today</h2>
+    <ol>
+      <li contenteditable>[Finding 1 from the audit, e.g. The last nine posts don't show Dr Name once.]</li>
+      <li contenteditable>[Finding 2, e.g. The bio link goes to the homepage. Booking takes five taps.]</li>
+      <li contenteditable>[What's already working, e.g. Clinic fit-out reels get three times the usual views.]</li>
+    </ol>
+  </section>
+
+  <div class="two">
+    <section class="box" id="planBox">
+      <h2 id="planName">The Chair</h2>
+      <p class="price" id="planPrice">$3,500<small> /mo + GST</small></p>
+      <p class="fine" id="planThen" style="margin:6px 0 10px">for the first 6 months, then $4,500/mo + GST</p>
+      <ul id="planList"></ul>
+    </section>
+    <section class="box">
+      <h2>Your first month</h2>
+      <ol>
+        <li>Say yes and I'll send the first month's invoice the same day. Pay by bank transfer or EFTPOS.</li>
+        <li>Shoot day at your clinic: <b data-f="s" contenteditable>[date]</b>, half a day.</li>
+        <li>Your month of content ready to approve within 7 days.</li>
+        <li>Posting starts the day you approve.</li>
+        <li>Monthly review with Michael at the end of the month.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="box found" id="foundBox" hidden>
+    <h2>Founding clinic terms</h2>
+    <p>You're one of two founding clinics. The price above holds for 6 months. In return: <b>a short video about working with Dawn3</b>, filmed at your clinic around month three, and <b>two introductions</b> to people you know who could use this. After 6 months you can move to The Chair's standard rate or stop.</p>
+  </section>
+
+  <section>
+    <h2>Guarantee</h2>
+    <p>Your reels and photos are in your hands within 7 days of each shoot. If they're not, you don't pay for that month.</p>
+  </section>
+
+  <section>
+    <h2>The fine print</h2>
+    <p class="fine">Prices in AUD plus GST, invoiced monthly in advance and paid by bank transfer or EFTPOS. 6-month minimum, then month to month with 30 days' notice. One round of changes on each reel is included. Every piece is checked against AHPRA's advertising guidelines before it goes out. We don't promise patient numbers; we promise the work, on time. You own your accounts, your footage and your enquiries.</p>
+  </section>
+
+  <footer class="sign">
+    <div>Accepted for <span data-f="c2" style="margin-left:6px"></span></div>
+    <div>Date</div>
+  </footer>
+</article>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function set(k,v){document.querySelectorAll('[data-f="'+k+'"]').forEach(function(el){if(v)el.textContent=v})}
+  set('c',q.get('c'));set('n',q.get('n'));
+  document.querySelector('[data-f="c2"]').textContent=q.get('c')||'';
+  var fmt=function(d){return d.toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})};
+  set('date',fmt(new Date()));
+  var s=q.get('s');if(s){var d=new Date(s+'T09:00:00');if(!isNaN(d))set('s',d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}))}
+  var chair=['One half-day shoot a month','18 reels and 15 photos, edited','Posted for you, one approval a month','80% your team on camera, 20% animated explainers','AHPRA check on every piece','Instant reply and booking link on every DM, plus a front-desk script','Monthly review'];
+  var plans={
+    cut:{n:'The Cut',p:'$2,900',t:'6-month minimum',l:['One 2-hour shoot a month','8 reels, edited','Files delivered to a shared folder','AHPRA check on every piece','You post and handle enquiries']},
+    chair:{n:'The Chair',p:'$3,500',t:'for the first 6 months, then $4,500/mo + GST',l:chair},
+    founding:{n:'The Chair · founding',p:'$2,500',t:'for 6 months (founding price)',l:chair},
+    full:{n:'Full Chair',p:'$7,500',t:'plus ad spend paid to Meta, from $1,500/mo + GST',l:['Everything in The Chair','A second shoot each month for ad creative','Meta ads run for you','Speed-to-lead follow-up run for you','Booking page built and hosted, set-up included']}
+  };
+  var k=(q.get('p')||'chair').toLowerCase();if(!plans[k])k='chair';var pl=plans[k];
+  document.getElementById('planName').textContent=pl.n;
+  document.getElementById('planPrice').firstChild.nodeValue=pl.p;
+  document.getElementById('planThen').textContent=pl.t;
+  var ul=document.getElementById('planList');pl.l.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  if(k==='founding'){document.getElementById('foundBox').hidden=false;document.getElementById('planBox').classList.add('found')}
+  document.title='Proposal · '+(q.get('c')||'Dawn3');
+  document.getElementById('print').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>
