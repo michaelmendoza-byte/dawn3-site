@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<title>Working together · Dawn3</title>
+<meta name="description" content="Plans and prices for Dawn3 Studio's Booked Chair System.">
+<style>
+.top{padding:140px 0 40px}
+.h1{font-size:clamp(40px,6vw,84px);max-width:15ch;font-weight:600}
+.panel{border-radius:26px;padding:clamp(22px,3vw,36px)}
+
+/* founding offer */
+.found{margin-top:56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border:1px solid rgba(198,255,61,.55);box-shadow:0 0 0 6px rgba(198,255,61,.06),0 40px 100px rgba(0,0,0,.5)}
+.found h2{font-size:clamp(28px,3.2vw,44px)}
+.found p{color:var(--body);margin-top:14px}
+.found .price{color:var(--fg);font:600 clamp(40px,5vw,64px)/1 var(--display);letter-spacing:-.04em}
+.found .price small{display:block;font:500 15px var(--sans);letter-spacing:0;color:var(--label);margin-top:10px}
+.spots{display:flex;gap:8px;margin-top:20px;align-items:center;font-size:14px;color:var(--body)}
+.spots i{width:30px;height:10px;border-radius:5px;background:var(--lime);box-shadow:0 0 12px rgba(198,255,61,.5)}
+.spots i.gone{background:rgba(238,237,231,.15);box-shadow:none}
+.trade{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;color:var(--fg)}
+.trade li{display:flex;gap:10px}.trade li::before{content:"↔";color:var(--lime);flex:0 0 auto}
+.found.closed{opacity:.45;border-color:var(--border);box-shadow:none}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+.tier{display:flex;flex-direction:column;gap:14px;position:relative}
+.tier h3{font-size:26px}
+.tier .for{color:var(--body);font-size:15px;min-height:3em}
+.tier .amt{font:600 44px/1 var(--display);letter-spacing:-.04em;margin-top:6px}
+.tier .amt span{font:500 15px var(--sans);letter-spacing:0;color:var(--label)}
+.tier .then{font-size:14px;color:var(--label);min-height:2.6em}
+.tier ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:9px;font-size:15px}
+.tier li{display:flex;gap:10px;align-items:flex-start}
+.tier li::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--lime);margin-top:.6em}
+.tier li.no{color:var(--label)}.tier li.no::before{background:transparent;border:1px solid var(--label)}
+.tier .btn{margin-top:auto;justify-content:center}
+.tier.pick{border-color:rgba(213,199,255,.6);box-shadow:0 0 0 6px rgba(213,199,255,.08),0 40px 100px rgba(0,0,0,.5);transform:translateY(-10px)}
+.badge{position:absolute;top:-13px;left:24px;background:var(--lilac);color:#0b0b0b;font:700 12px var(--sans);padding:5px 12px;border-radius:999px}
+.math{margin-top:26px;color:var(--body);max-width:46rem}
+.math b{color:var(--fg)}
+
+/* add-ons */
+.adds{width:100%;border-collapse:collapse;margin-top:34px;font-size:16px}
+.adds th,.adds td{text-align:left;padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.adds th{font-size:13px;font-weight:600;color:var(--label)}
+.adds td:first-child{font-weight:700;color:var(--fg)}
+.adds td{color:var(--body)}
+.adds td.p{white-space:nowrap;color:var(--fg);font-weight:600}
+
+/* guarantee */
+.guar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:34px}
+.seal{aspect-ratio:1;max-width:240px;border-radius:50%;display:grid;place-items:center;text-align:center;border:1px solid rgba(198,255,61,.6);box-shadow:inset 0 0 60px rgba(198,255,61,.08),0 0 0 10px rgba(198,255,61,.04);font:600 22px/1.15 var(--display);letter-spacing:-.02em;padding:30px}
+.seal span{display:block;color:var(--lime);font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.guar p+p{margin-top:14px}.guar p{color:var(--body)}
+.fineprint{margin-top:40px;display:grid;gap:8px;max-width:50rem}
+
+@media(max-width:980px){.tiers{grid-template-columns:1fr}.tier.pick{transform:none;order:-1}.tier .for,.tier .then{min-height:0}}
+@media(max-width:760px){.found,.guar{grid-template-columns:1fr}.adds thead{display:none}.adds tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--line)}.adds td{border:0;padding:4px 0}.adds td.d{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html">Dawn3<span>.</span></a>
+  <nav class="nav" aria-label="Primary"><a href="#plans">Plans</a><a href="#addons">Add-ons</a><a href="#guarantee">Guarantee</a><a class="btn btn--lime btn--sm" href="book.html">Book a consult</a></nav>
+</div></header>
+
+<main>
+<section class="top">
+  <div class="wrap">
+    <p class="label rv">The Booked Chair System · plans</p>
+    <h1 class="h1 laser">Three ways to work together.</h1>
+    <p class="lead rv d2">Every plan starts with one shoot at your clinic each month. The difference is how much we make from it, and how much of the rest we run for you.</p>
+
+    <div class="found panel glass rv d3" id="founding" data-spots="2" data-taken="0">
+      <div>
+        <p class="label">Founding clinics</p>
+        <h2>The Chair, at a founding price.</h2>
+        <p>Everything in The Chair: 18 reels, 15 photos and your posting managed, every month for 6 months. Two clinics only. When both spots are taken, this offer is gone and The Chair goes back to its standard price.</p>
+        <ul class="trade">
+          <li>A short video about what working with Dawn3 was like, filmed at your clinic around month three.</li>
+          <li>Two introductions to people you know who could use this.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="price">$2,500<span class="lime">/mo</span><small>for 6 months · then The Chair's standard rate, or stop</small></p>
+        <div class="spots" aria-live="polite"><i></i><i></i><span id="spotsTxt">2 of 2 spots open</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plans">
+  <div class="wrap">
+    <p class="label rv">Plans</p>
+    <h2 class="h2 rv">Pick how much we <span class="lilac">carry</span>.</h2>
+
+    <div class="tiers">
+      <article class="tier panel glass rv">
+        <h3>The Cut</h3>
+        <p class="for">Content only. You post it and handle enquiries yourselves.</p>
+        <p class="amt">$2,900<span> /mo</span></p>
+        <p class="then">6-month minimum</p>
+        <ul>
+          <li>One 2-hour shoot a month</li>
+          <li>8 reels, edited</li>
+          <li>Files delivered to a shared folder</li>
+          <li>AHPRA check on every piece</li>
+          <li class="no">No photos</li>
+          <li class="no">No posting or scheduling</li>
+          <li class="no">No instant reply on enquiries</li>
+          <li class="no">No monthly review</li>
+        </ul>
+        <a class="btn" href="book.html">Talk it through</a>
+      </article>
+
+      <article class="tier panel glass pick rv d1">
+        <span class="badge">Most clinics pick this</span>
+        <h3>The Chair</h3>
+        <p class="for">Your whole month filmed, posted and followed up. You approve once.</p>
+        <p class="amt">$3,500<span> /mo</span></p>
+        <p class="then">for the first 6 months, then $4,500/mo</p>
+        <ul>
+          <li>One half-day shoot a month</li>
+          <li>18 reels, edited</li>
+          <li>15 photos, pulled from the shoot and edited</li>
+          <li>Posted for you on a schedule, one approval a month</li>
+          <li>80% your team on camera, 20% animated explainers</li>
+          <li>AHPRA check on every piece</li>
+          <li>Instant reply and booking link on every DM, plus a front-desk script</li>
+          <li>Monthly review with Michael</li>
+        </ul>
+        <a class="btn btn--lime" href="book.html">Start with The Chair →</a>
+      </article>
+
+      <article class="tier panel glass rv d2">
+        <h3>Full Chair</h3>
+        <p class="for">The Chair, plus the ads and the follow-up run for you.</p>
+        <p class="amt">$7,500<span> /mo</span></p>
+        <p class="then">ad spend paid to Meta on top, from $1,500/mo</p>
+        <ul>
+          <li>Everything in The Chair</li>
+          <li>A second shoot each month for ad creative</li>
+          <li>Meta ads run for you</li>
+          <li>Speed-to-lead follow-up run for you</li>
+          <li>Booking page built and hosted, set-up included</li>
+        </ul>
+        <a class="btn" href="book.html">Ask about Full Chair</a>
+      </article>
+    </div>
+
+    <p class="math rv">The Cut works out at <b>$362 a reel</b>. The Chair is <b>$194 a reel</b>, with photos, posting and follow-up included. Full Chair bought piece by piece at the standard rate comes to <b>$8,100 a month plus $2,500 set-up</b>.</p>
+  </div>
+</section>
+
+<section class="sec" id="addons">
+  <div class="wrap">
+    <p class="label rv">Add-ons</p>
+    <h2 class="h2 rv">Add to The Chair <span class="lilac">when you're ready</span>.</h2>
+    <p class="lead rv d1">Start with the content. Add these once it's working and you want more of the path to the chair handled.</p>
+    <table class="adds rv d2">
+      <thead><tr><th>Add-on</th><th>What it is</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Ads management</td><td class="d">Your best videos turned into Meta ads, aimed at people near your clinic. Weekly checks, monthly report. Ad spend is paid to Meta directly, minimum $1,500 a month.</td><td class="p">$1,500/mo</td></tr>
+        <tr><td>Speed-to-lead follow-up</td><td class="d">We run it: missed-call text back, follow-up messages on every enquiry, consult reminders and a monthly nudge to old enquiries.</td><td class="p">$750/mo</td></tr>
+        <tr><td>Booking page</td><td class="d">A page on your own domain where patients pick a time, answer two questions and book. Built and hosted for you.</td><td class="p">$2,500 once<br>+ $150/mo</td></tr>
+        <tr><td>Extra shoot</td><td class="d">A second half-day for a launch, a new practitioner or a new treatment room.</td><td class="p">$1,200</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="guarantee">
+  <div class="wrap">
+    <p class="label rv">Guarantee</p>
+    <h2 class="h2 rv">On time, or the month is <span class="lilac">on us</span>.</h2>
+    <div class="guar">
+      <div class="seal rv"><div><span>Dawn3 guarantee</span>Delivered in 7 days, every month</div></div>
+      <div class="rv d1">
+        <p>Your reels and photos are in your hands within 7 days of each shoot. If they're not, you don't pay for that month.</p>
+        <p>Any reel gets re-cut until you're happy with it. If a shoot falls through on our side, we rebook it at no cost.</p>
+        <p>What we won't do is promise a number of new patients. Nobody honest can, and AHPRA's rules don't allow it. What we promise is the work, on time, every month.</p>
+      </div>
+    </div>
+
+    <div class="fineprint">
+      <p class="fine">Prices in AUD. Every plan has a 6-month minimum, then runs month to month with 30 days' notice. Paid monthly in advance.</p>
+      <p class="fine">You own your accounts, your footage and your enquiries, whatever happens.</p>
+    </div>
+    <div class="cta rv" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--lime" href="book.html">Book a consult →</a><a class="btn" href="audit.html">Get a free audit first</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap"><span>Dawn3 Studio · Sydney, NSW</span><span><a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+
+<script>
+/* Founding spots: change data-taken on #founding (0, 1 or 2) as clinics sign. At 2 the offer greys out. */
+(function(){
+  var f=document.getElementById('founding');if(!f)return;
+  var total=+f.dataset.spots||2,taken=Math.min(+f.dataset.taken||0,total),left=total-taken;
+  f.querySelectorAll('.spots i').forEach(function(el,i){if(i<taken)el.classList.add('gone')});
+  document.getElementById('spotsTxt').textContent=left?left+' of '+total+' spots open':'Both founding spots are taken';
+  if(!left)f.classList.add('closed');
+})();
+</script>
+<script src="assets/pixel.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
