@@ -8,13 +8,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <title>Free page audit for Sydney clinics · Dawn3</title>
 <meta name="description" content="A free video audit of your clinic's Instagram: what a new patient sees before they book, and what to fix first. For Sydney aesthetic clinics and dental practices.">
-<link rel="canonical" href="https://dawn3studio.com/audit.html">
+<link rel="canonical" href="https://dawn3studio.com/audit">
 <style>
 .top{padding:140px 0 70px;position:relative;overflow:hidden;isolation:isolate}
 @keyframes drift{0%{transform:scale(1.04) translate3d(-1.5%,-1%,0)}100%{transform:scale(1.14) translate3d(1.5%,1.5%,0)}}
@@ -41,7 +41,7 @@ details p{color:var(--body);margin-top:12px}
 </style>
 </head>
 <body>
-<header class="hdr"><div class="wrap"><a class="brand" href="index.html">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="index.html#system">How it works</a><a href="index.html#who">Who</a><a class="btn btn--lime btn--sm" href="book.html">Book a consult</a></nav></div></header>
+<header class="hdr"><div class="wrap"><a class="brand" href="/">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="/#system">How it works</a><a href="/#who">Who</a><a class="btn btn--lime btn--sm" href="/book">Book a consult</a></nav></div></header>
 <main>
 <section class="top"><div class="wrap">
   <p class="label rv">For Sydney aesthetic clinics &amp; dental practices</p>
@@ -52,7 +52,7 @@ details p{color:var(--body);margin-top:12px}
 <section class="sec" style="border-top:0;padding-top:20px"><div class="wrap grid2">
   <div>
     <div class="frame rv" id="vwrap">
-      <video id="vsl" playsinline preload="none" poster="assets/audit-vsl-poster.jpg"></video>
+      <video id="vsl" playsinline preload="none" poster="/assets/audit-vsl-poster.jpg"></video>
       <button class="play" id="vplay" aria-label="Play: Michael explains the free audit"></button>
       <span class="tag" id="vtag">Michael, in a minute</span>
     </div>
@@ -75,7 +75,7 @@ details p{color:var(--body);margin-top:12px}
     <button class="btn btn--lime" type="submit">Get my free audit →</button>
     <p class="micro">Next you pick a consult time. Your audit video is yours either way.</p>
     <p class="fine" id="err" role="alert" hidden>Please fill in every field, including how many new patients you see a month.</p>
-    <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your audit. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your audit. You can opt out any time. See our <a href="/privacy">Privacy Policy</a>.</p>
   </form>
 </div></section>
 
@@ -90,15 +90,15 @@ details p{color:var(--body);margin-top:12px}
   </div>
 </div></section>
 </main>
-<footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
-<script src="assets/pixel.js"></script>
-<script src="assets/site.js?v=2"></script>
+<footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="/privacy">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+<script src="/assets/pixel.js"></script>
+<script src="/assets/site.js?v=2"></script>
 <script>
 {
   /* The VSL: nothing downloads until they press play, then it plays with sound and its own controls. */
   const vw=document.getElementById('vwrap'),vs=document.getElementById('vsl'),vp=document.getElementById('vplay');
   vp.addEventListener('click',()=>{
-    if(!vs.src)vs.src='assets/audit-vsl.mp4';
+    if(!vs.src)vs.src='/assets/audit-vsl.mp4';
     vs.controls=true;vs.play();vp.hidden=true;vw.classList.add('playing');
     if(window.fbq)fbq('trackCustom','VSLPlay');
   });
@@ -123,7 +123,7 @@ details p{color:var(--body);margin-top:12px}
     if(window.fbq)fbq('track','Lead',{content_name:'Free page audit'});
     /* 3. straight to booking, details carried over */
     const q=new URLSearchParams({name:lead.name,last:lead.last,email:lead.email,mobile:lead.mobile,clinic:lead.clinic,ig:lead.instagram,type:lead.type,from:'audit'});
-    setTimeout(()=>{location.href='book.html?'+q.toString()},250);
+    setTimeout(()=>{location.href='/book?'+q.toString()},250);
   });
 }
 </script>
