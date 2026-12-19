@@ -35,7 +35,16 @@
 #df h2{font-size:clamp(28px,3vw,38px)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
-.cal.step1{min-height:0}
+.cal.step1,.cal.done{min-height:0}
+#done{padding:clamp(24px,3.2vw,40px);display:grid;gap:18px}
+#done h2{font-size:clamp(28px,3vw,40px)}
+#done .tick{width:46px;height:46px;border-radius:50%;display:grid;place-content:center;background:var(--lime);color:#090909;font:700 22px/1 var(--sans)}
+#done .vwrap{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(238,237,231,.14)}
+#done video{width:100%;display:block}
+#done .nxt{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin:0}
+#done .nxt li{color:var(--body);padding-left:22px;position:relative;list-style:none}
+#done .nxt li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--lilac)}
+#wa{display:inline-flex;align-items:center;gap:10px;justify-self:start}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>.cal{order:-1}.top{padding:110px 0 24px}}
 </style>
 </head>
@@ -68,6 +77,20 @@
       <p class="fine" id="err" role="alert" hidden>Please fill in your name, mobile, email, clinic and Instagram handle.</p>
       <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your consult. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
     </form>
+    <div id="done" hidden>
+      <span class="tick" aria-hidden="true">&#10003;</span>
+      <p class="label">You're booked</p>
+      <h2 id="donet">You're in. Here's what happens next.</h2>
+      <p class="lead" id="donel">The invite and a Google Meet link are in your inbox, and you'll get a reminder the day before and an hour before.</p>
+      <div class="vwrap" id="vwrap" hidden><video id="dvid" controls playsinline preload="metadata"></video></div>
+      <ul class="nxt">
+        <li>Have a rough number in mind: new patients a month right now.</li>
+        <li>Know who posts for the clinic today, even if that's nobody.</li>
+        <li>No prep beyond that. I'll have your page open.</li>
+      </ul>
+      <a class="btn btn--lime" id="wa" href="#" hidden rel="noopener">Message me on WhatsApp</a>
+      <p class="fine" id="waf" hidden>Quickest way to reach me before the call.</p>
+    </div>
     <div class="fb" id="fb" role="status" hidden><i aria-hidden="true"></i><span>Loading available times…</span></div><iframe id="calf" title="Pick a day and time for your consult" hidden></iframe></div>
 </div></section>
 </main>
@@ -95,8 +118,29 @@
     if(e.origin!=='https://calendly.com'||!e.data)return;
     if(e.data.event==='calendly.page_height'){const h=parseInt(e.data.payload&&e.data.payload.height,10);if(h>300)f.style.height=h+'px'}
     /* Meta: count a confirmed booking */
-    if(e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Schedule');
+    if(e.data.event==='calendly.event_scheduled'){if(window.fbq)fbq('track','Schedule');showDone()}
   });
+  /* Booked: the calendar box becomes the welcome step. No redirect, no second link.
+     WA_NUMBER: WhatsApp in full international form, digits only (e.g. 61400000000). Empty = button stays hidden.
+     The welcome video shows by itself once assets/consult-welcome.mp4 is in the repo. */
+  const WA_NUMBER='';
+  let booked=false;
+  const showDone=()=>{
+    if(booked)return;booked=true;
+    const dn=document.getElementById('done');
+    f.hidden=true;df.hidden=true;box.classList.add('done');dn.hidden=false;
+    const who=(document.getElementById('greet').textContent.match(/Thanks, ([^.]+)\./)||[])[1];
+    if(who)document.getElementById('donet').textContent="You're in, "+who+". Here's what happens next.";
+    if(WA_NUMBER){
+      const w=document.getElementById('wa');
+      w.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Hi Michael, I just booked a consult with Dawn3.");
+      w.hidden=false;document.getElementById('waf').hidden=false;
+    }
+    const v=document.getElementById('dvid'),src='assets/consult-welcome.mp4';
+    fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;document.getElementById('vwrap').hidden=false}).catch(()=>{});
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  if(q.get('booked')==='1')showDone();
   const d={name:q.get('name')||'',email:q.get('email')||'',mobile:q.get('mobile')||'',clinic:q.get('clinic')||'',ig:q.get('ig')||''};
   if(d.name&&d.email&&d.mobile){
     greet(d.name,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');
