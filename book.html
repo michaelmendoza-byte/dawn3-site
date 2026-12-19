@@ -46,6 +46,9 @@
 #done .nxt li{color:var(--body);padding-left:22px;position:relative;list-style:none}
 #done .nxt li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--lilac)}
 #wa{display:inline-flex;align-items:center;gap:10px;justify-self:start}
+.prep{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:18px;justify-items:stretch}
+.prep .btn{justify-self:start}
+.prep textarea{resize:vertical}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>.cal{order:-1}.top{padding:110px 0 24px}}
 </style>
 </head>
@@ -74,8 +77,9 @@
       <label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label>
       <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
       <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
+      <label class="field">New patients a month right now<select id="np" name="np" required><option value="">Pick the closest</option><option>Under 10</option><option>10 to 25</option><option>25 to 50</option><option>50+</option><option>Not sure</option></select></label>
       <button class="btn btn--lime" type="submit">See available times →</button>
-      <p class="fine" id="err" role="alert" hidden>Please fill in your name, mobile, email, clinic and Instagram handle.</p>
+      <p class="fine" id="err" role="alert" hidden>Please fill in every field, including how many new patients you see a month.</p>
       <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your consult. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
     </form>
     <div id="done" hidden>
@@ -89,6 +93,13 @@
         <li>Know who posts for the clinic today, even if that's nobody.</li>
         <li>No prep beyond that. I'll have your page open.</li>
       </ul>
+      <form id="pf" class="prep">
+        <p class="label">Two things so I can prep</p>
+        <label class="field">Who makes your content now<select id="p1" required><option value="">Pick the closest</option><option>Nobody</option><option>Me</option><option>Someone on my team</option><option>An agency or a freelancer</option></select></label>
+        <label class="field">What would you want fixed in three months<textarea id="p2" rows="2" placeholder="In your own words. One line is plenty."></textarea></label>
+        <button class="btn btn--lime" type="submit">Send it through</button>
+      </form>
+      <p class="fine" id="pok" hidden>Got it. That's with your booking now.</p>
       <a class="btn btn--lime" id="wa" href="#" hidden rel="noopener">Message me on WhatsApp</a>
       <p class="fine" id="waf" hidden>Quickest way to reach me before the call.</p>
     </div>
@@ -117,6 +128,7 @@
   const greet=(name,text)=>{const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,text)};
   const showCal=d=>{
     lastName=d.name||lastName;
+    try{sessionStorage.setItem('d3lead',JSON.stringify(d))}catch(_){}
     /* GoHighLevel prefills its own details step from these, so nobody retypes what they just gave us. */
     df.hidden=true;box.classList.remove('step1');fb.hidden=false;f.hidden=false;
     f.addEventListener('load',()=>{if(fb.parentNode)fb.remove()},{once:true});
@@ -151,6 +163,18 @@
       w.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Hi Michael, I just booked a consult with Dawn3.");
       w.hidden=false;document.getElementById('waf').hidden=false;
     }
+    /* The two prep answers go to the same GoHighLevel webhook, matched to the contact by email and mobile. */
+    const pf=document.getElementById('pf');
+    let lead={};try{lead=JSON.parse(sessionStorage.getItem('d3lead')||'{}')}catch(_){}
+    if(!lead.email&&q.get('email'))lead={name:q.get('name'),last:q.get('last'),email:q.get('email'),mobile:q.get('mobile'),clinic:q.get('clinic')};
+    if(!lead.email)pf.hidden=true;
+    pf.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!document.getElementById('p1').value)return;
+      const body=new URLSearchParams({first_name:lead.name||'',last_name:lead.last||'',phone:lead.mobile||'',email:lead.email||'',company_name:lead.clinic||'',content_owner:document.getElementById('p1').value,three_month_goal:document.getElementById('p2').value.trim(),source:'website',form:'consult-prep',page:location.href,submitted_at:new Date().toISOString()});
+      try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
+      pf.hidden=true;document.getElementById('pok').hidden=false;
+    });
     const v=document.getElementById('dvid'),src='assets/consult-welcome.mp4';
     fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;document.getElementById('vwrap').hidden=false}).catch(()=>{});
     box.scrollIntoView({behavior:'smooth',block:'start'});
@@ -170,9 +194,9 @@
       df.addEventListener('submit',e=>{
         e.preventDefault();
         const g=id=>document.getElementById(id).value.trim(),err=document.getElementById('err');
-        if(!g('fn')||!g('ln')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+        if(!g('fn')||!g('ln')||!g('mob')||!g('em')||!g('cl')||!g('ig')||!g('np')){err.hidden=false;return}
         const n={name:g('fn'),last:g('ln'),email:g('em'),mobile:g('mob'),clinic:g('cl'),ig:g('ig')};
-        const body=new URLSearchParams({first_name:n.name,last_name:n.last,phone:n.mobile,email:n.email,company_name:n.clinic,instagram:n.ig,clinic_type:g('ty'),source:'website',form:'book-consult',page:location.href,utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',submitted_at:new Date().toISOString()});
+        const body=new URLSearchParams({first_name:n.name,last_name:n.last,phone:n.mobile,email:n.email,company_name:n.clinic,instagram:n.ig,clinic_type:g('ty'),new_patients:g('np'),source:'website',form:'book-consult',page:location.href,utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',submitted_at:new Date().toISOString()});
         try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
         if(window.fbq)fbq('track','Lead',{content_name:'Consult booking'});
         greet(n.name,'Now pick a day and time that suits you.');
