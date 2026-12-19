@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Dawn3","url":"https://dawn3studio.com/","image":"https://dawn3studio.com/og-image.png","description":"Content, posting and enquiry follow-up for Sydney aesthetic clinics and dental practices.","areaServed":"Sydney NSW","founder":{"@type":"Person","name":"Michael Mendoza"}}
 </script>
@@ -54,6 +54,14 @@
 .frame .play:hover{transform:scale(1.08)}
 .frame .play::before{content:"";border-left:22px solid #0b0b0b;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 
+/* two-door picker (inlined so a cached stylesheet can never break it) */
+.pick{margin-top:28px}
+.pick-q{font-size:15px;font-weight:600;color:var(--fg);margin-bottom:16px}
+.pick-row{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:46rem}
+.pick-one{display:flex;flex-direction:column;gap:11px;align-items:stretch}
+.pick-one .btn{width:100%;justify-content:center;text-align:center;line-height:1.25}
+.pick-d{font-size:13.5px;line-height:1.5;color:var(--label)}
+@media(max-width:720px){.pick-row{grid-template-columns:1fr;gap:18px}.pick{margin-top:24px}}
 /* how it works layout (flow styles live in site.css) */
 .sys{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
 @media(max-width:980px){.sys{grid-template-columns:minmax(0,1fr);gap:44px}.sys-head{max-width:40rem}}
@@ -224,7 +232,7 @@
 
 <div class="mcta"><a class="btn btn--lime" href="audit.html">New here? Free page audit →</a></div>
 <script src="assets/pixel.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 {
   /* brand film: drop assets/booked-chair.mp4 into the repo and it shows up here. */
