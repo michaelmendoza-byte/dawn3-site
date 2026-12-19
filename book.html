@@ -25,11 +25,17 @@
 .facts span{color:var(--label)}.facts b{text-align:right}
 .cal{min-height:700px;border-radius:26px;overflow:hidden;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(238,237,231,.14)}
 .cal{position:relative}
+.cal [hidden]{display:none!important}
 .cal iframe{position:relative;display:block;width:100%;height:700px;min-width:300px;border:0}
 .fb{position:absolute;inset:0;padding:36px;display:grid;gap:16px;place-content:center;text-align:center;color:var(--label)}
 .fb i{width:28px;height:28px;margin:0 auto;border-radius:50%;border:2px solid rgba(238,237,231,.18);border-top-color:var(--lime);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hi{color:var(--lilac)}
+#df{padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+#df h2{font-size:clamp(28px,3vw,38px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.cal.step1{min-height:0}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>.cal{order:-1}.top{padding:110px 0 24px}}
 </style>
 </head>
@@ -49,7 +55,20 @@
     </div>
     <p class="fine rv d1" style="margin-top:18px">You'll get a confirmation and a reminder by email. Need to move it? Use the link in your confirmation.</p>
   </div>
-  <div class="cal" id="cal"><div class="fb" id="fb" role="status"><i aria-hidden="true"></i><span>Loading available times…</span></div><iframe id="calf" title="Pick a day and time for your consult" loading="eager"></iframe></div>
+  <div class="cal" id="cal">
+    <form id="df" novalidate hidden>
+      <p class="label">Step 1 of 2</p>
+      <h2>Your details, then pick a time</h2>
+      <div class="row"><label class="field">First name<input id="fn" name="fn" required autocomplete="given-name"></label><label class="field">Mobile<input id="mob" name="mob" type="tel" required autocomplete="tel"></label></div>
+      <label class="field">Email<input id="em" name="em" type="email" required autocomplete="email"></label>
+      <label class="field">Clinic name<input id="cl" name="cl" required autocomplete="organization"></label>
+      <div class="row"><label class="field">Instagram handle<input id="ig" name="ig" placeholder="@yourclinic" required></label>
+      <label class="field">Type of clinic<select id="ty" name="ty"><option>Aesthetic clinic</option><option>Dental practice</option><option>Both</option></select></label></div>
+      <button class="btn btn--lime" type="submit">See available times →</button>
+      <p class="fine" id="err" role="alert" hidden>Please fill in your name, mobile, email, clinic and Instagram handle.</p>
+      <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your consult. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+    <div class="fb" id="fb" role="status" hidden><i aria-hidden="true"></i><span>Loading available times…</span></div><iframe id="calf" title="Pick a day and time for your consult" hidden></iframe></div>
 </div></section>
 </main>
 <footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
@@ -57,23 +76,45 @@
 <script src="assets/site.js"></script>
 <script>
 {
-  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney, 1 day minimum notice, 6 booking questions. */
+  /* Booking link: Calendly "Clinic consult (45 min)", Tue/Thu/Sat 11am-8pm Sydney, 1 day minimum notice, 6 booking questions.
+     Everyone gives their details first (audit form, or the short step on this page), so every lead and mobile is in GoHighLevel before they pick a time.
+     Then the calendar opens in this same box: day, time and questions, no second link. */
   const CAL_URL='https://calendly.com/michaelmendoza-dawn3studio/clinic-consult-45-min';
-  const q=new URLSearchParams(location.search),name=q.get('name')||'',email=q.get('email')||'';
-  /* Prefill the booking questions from the audit form: a1 clinic, a2 Instagram, a3 mobile (as +61). */
-  const mob=(q.get('mobile')||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
-  const ca={};if(q.get('clinic'))ca.a1=q.get('clinic');if(q.get('ig'))ca.a2=q.get('ig');if(mob)ca.a3=mob;
-  /* encodeURIComponent (not URLSearchParams) so a space stays a space inside Calendly */
+  const LEAD_ENDPOINT='https://services.leadconnectorhq.com/hooks/ugD55zfwCQswuUUWB8IV/webhook-trigger/ce8f9ca6-7633-404f-a045-dcbc9e01f9b2';
+  const q=new URLSearchParams(location.search),box=document.getElementById('cal'),f=document.getElementById('calf'),df=document.getElementById('df'),fb=document.getElementById('fb');
   const enc=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
-  const url=CAL_URL+'?'+enc({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d',name,email,...ca});
-  if(name){const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');}
-  /* Meta: count a confirmed booking */
-  addEventListener('message',e=>{if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Schedule')});
-  /* The calendar is built straight into this page (no outside script, no second link). Day picker, times and the questions all happen inside this one frame, which grows to fit each step. */
-  const f=document.getElementById('calf');
-  f.src=url+'&embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline';
-  f.addEventListener('load',()=>{const b=document.getElementById('fb');if(b)b.remove()});
-  addEventListener('message',e=>{if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.page_height')return;const h=parseInt(e.data.payload&&e.data.payload.height,10);if(h>300)f.style.height=h+'px'});
+  const greet=(name,text)=>{const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,text)};
+  const showCal=d=>{
+    /* a1 clinic, a2 Instagram, a3 mobile (as +61) prefill the booking questions. encodeURIComponent so a space stays a space inside Calendly. */
+    const mob=(d.mobile||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
+    df.hidden=true;box.classList.remove('step1');fb.hidden=false;f.hidden=false;
+    f.addEventListener('load',()=>fb.remove(),{once:true});
+    f.src=CAL_URL+'?'+enc({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d',name:d.name,email:d.email,a1:d.clinic,a2:d.ig,a3:mob})+'&embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline';
+  };
+  addEventListener('message',e=>{
+    if(e.origin!=='https://calendly.com'||!e.data)return;
+    if(e.data.event==='calendly.page_height'){const h=parseInt(e.data.payload&&e.data.payload.height,10);if(h>300)f.style.height=h+'px'}
+    /* Meta: count a confirmed booking */
+    if(e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Schedule');
+  });
+  const d={name:q.get('name')||'',email:q.get('email')||'',mobile:q.get('mobile')||'',clinic:q.get('clinic')||'',ig:q.get('ig')||''};
+  if(d.name&&d.email&&d.mobile){
+    greet(d.name,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');
+    showCal(d);
+  }else{
+    df.hidden=false;box.classList.add('step1');
+    df.addEventListener('submit',e=>{
+      e.preventDefault();
+      const g=id=>document.getElementById(id).value.trim(),err=document.getElementById('err');
+      if(!g('fn')||!g('mob')||!g('em')||!g('cl')||!g('ig')){err.hidden=false;return}
+      const n={name:g('fn'),email:g('em'),mobile:g('mob'),clinic:g('cl'),ig:g('ig')};
+      const body=new URLSearchParams({first_name:n.name,phone:n.mobile,email:n.email,company_name:n.clinic,instagram:n.ig,clinic_type:g('ty'),source:'website',form:'book-consult',page:location.href,utm_source:q.get('utm_source')||'',utm_campaign:q.get('utm_campaign')||'',submitted_at:new Date().toISOString()});
+      try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
+      if(window.fbq)fbq('track','Lead',{content_name:'Consult booking'});
+      greet(n.name,'Now pick a day and time that suits you.');
+      showCal(n);box.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
 }
 </script>
 </body>
