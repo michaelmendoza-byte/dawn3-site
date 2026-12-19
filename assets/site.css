@@ -52,6 +52,15 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;line-height:1.02;le
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lilac);outline:none}
 .fine{font-size:13px;color:var(--label)}
 
+/* two-door picker */
+.pick{margin-top:28px}
+.pick-q{font-size:15px;font-weight:600;color:var(--fg);margin-bottom:16px}
+.pick-row{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:46rem}
+.pick-one{display:flex;flex-direction:column;gap:11px;align-items:stretch}
+.pick-one .btn{width:100%;justify-content:center;text-align:center;line-height:1.25}
+.pick-d{font-size:13.5px;line-height:1.5;color:var(--label)}
+@media(max-width:720px){.pick-row{grid-template-columns:1fr;gap:18px}.pick{margin-top:24px}}
+
 /* footer */
 .ft{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));color:var(--label);font-size:14px}
 .ft .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
