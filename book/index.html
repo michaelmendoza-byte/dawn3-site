@@ -8,15 +8,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <title>Book a consult · Dawn3</title>
 <meta name="description" content="Book a 45-minute consult with Michael Mendoza at Dawn3. Tuesday, Thursday and Saturday, 11am to 8pm, Sydney time.">
 <link rel="preconnect" href="https://api.leadconnectorhq.com">
 <link rel="preconnect" href="https://link.msgsndr.com">
-<link rel="canonical" href="https://dawn3studio.com/book.html">
+<link rel="canonical" href="https://dawn3studio.com/book">
 <style>
 .top{padding:130px 0 40px}
 .h1{font-size:clamp(40px,5.6vw,80px);max-width:16ch;font-weight:600}
@@ -53,7 +53,7 @@
 </style>
 </head>
 <body>
-<header class="hdr"><div class="wrap"><a class="brand" href="index.html">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="index.html#system">How it works</a><a href="index.html#who">Who</a><a class="btn btn--lime btn--sm" href="audit.html">Not ready? Free audit</a></nav></div></header>
+<header class="hdr"><div class="wrap"><a class="brand" href="/">Dawn3<span>.</span></a><nav class="nav" aria-label="Primary"><a href="/#system">How it works</a><a href="/#who">Who</a><a class="btn btn--lime btn--sm" href="/audit">Not ready? Free audit</a></nav></div></header>
 <main>
 <section class="top"><div class="wrap">
   <p class="label rv">Book a consult</p>
@@ -80,7 +80,7 @@
       <label class="field">New patients a month right now<select id="np" name="np" required><option value="">Pick the closest</option><option>Under 10</option><option>10 to 25</option><option>25 to 50</option><option>50+</option><option>Not sure</option></select></label>
       <button class="btn btn--lime" type="submit">See available times →</button>
       <p class="fine" id="err" role="alert" hidden>Please fill in every field, including how many new patients you see a month.</p>
-      <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your consult. You can opt out any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      <p class="fine">By sending this you agree to Dawn3 contacting you by phone, SMS and email about your consult. You can opt out any time. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
     <div id="done" hidden>
       <span class="tick" aria-hidden="true">&#10003;</span>
@@ -106,9 +106,9 @@
     <div class="fb" id="fb" role="status" hidden><i aria-hidden="true"></i><span>Loading available times…</span></div><iframe id="calf" title="Pick a day and time for your consult" hidden></iframe></div>
 </div></section>
 </main>
-<footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="privacy.html">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
-<script src="assets/pixel.js"></script>
-<script src="assets/site.js?v=2"></script>
+<footer class="ft"><div class="wrap"><span>Dawn3<span class="lime">.</span> Content for Sydney clinics.</span><span>ABN 14 851 242 377 · Sydney, NSW · <a href="/privacy">Privacy</a> · © <span id="yr">2026</span></span></div></footer>
+<script src="/assets/pixel.js"></script>
+<script src="/assets/site.js?v=2"></script>
 <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <script>
 {
@@ -175,11 +175,11 @@
       try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(_){}
       pf.hidden=true;document.getElementById('pok').hidden=false;
     });
-    const v=document.getElementById('dvid'),src='assets/consult-welcome.mp4';
+    const v=document.getElementById('dvid'),src='/assets/consult-welcome.mp4';
     fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;document.getElementById('vwrap').hidden=false}).catch(()=>{});
     box.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  /* The calendar's confirmation sends the visitor to book.html?booked=1 inside the frame.
+  /* The calendar's confirmation sends the visitor to /book?booked=1 inside the frame.
      Tell the page around it, and show the welcome step here too so the box is never blank. */
   if(q.get('booked')==='1'){
     if(inFrame){try{window.parent.postMessage({dawn3:'booked'},location.origin)}catch(_){}}
