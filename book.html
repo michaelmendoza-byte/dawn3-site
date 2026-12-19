@@ -108,6 +108,7 @@
   const enc=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
   const greet=(name,text)=>{const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,text)};
   const showCal=d=>{
+    lastName=d.name||lastName;
     /* a1 clinic, a2 Instagram, a3 mobile (as +61) prefill the booking questions. encodeURIComponent so a space stays a space inside Calendly. */
     const mob=(d.mobile||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
     df.hidden=true;box.classList.remove('step1');fb.hidden=false;f.hidden=false;
@@ -124,12 +125,12 @@
      WA_NUMBER: WhatsApp in full international form, digits only (e.g. 61400000000). Empty = button stays hidden.
      The welcome video shows by itself once assets/consult-welcome.mp4 is in the repo. */
   const WA_NUMBER='';
-  let booked=false;
+  let booked=false,lastName='';
   const showDone=()=>{
     if(booked)return;booked=true;
     const dn=document.getElementById('done');
     f.hidden=true;df.hidden=true;box.classList.add('done');dn.hidden=false;
-    const who=(document.getElementById('greet').textContent.match(/Thanks, ([^.]+)\./)||[])[1];
+    const who=lastName||(document.getElementById('greet').textContent.match(/Thanks, ([^.]+)\./)||[])[1];
     if(who)document.getElementById('donet').textContent="You're in, "+who+". Here's what happens next.";
     if(WA_NUMBER){
       const w=document.getElementById('wa');
@@ -140,7 +141,6 @@
     fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)return;v.src=src;document.getElementById('vwrap').hidden=false}).catch(()=>{});
     box.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  if(q.get('booked')==='1')showDone();
   const d={name:q.get('name')||'',email:q.get('email')||'',mobile:q.get('mobile')||'',clinic:q.get('clinic')||'',ig:q.get('ig')||''};
   if(d.name&&d.email&&d.mobile){
     greet(d.name,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');
@@ -159,6 +159,8 @@
       showCal(n);box.scrollIntoView({behavior:'smooth',block:'start'});
     });
   }
+  /* ?booked=1 shows the welcome step straight away (used for testing and for the email link back) */
+  if(q.get('booked')==='1')showDone();
 }
 </script>
 </body>
