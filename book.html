@@ -63,19 +63,21 @@
   const q=new URLSearchParams(location.search),name=q.get('name')||'',email=q.get('email')||'';
   /* Prefill the booking questions from the audit form: a1 clinic, a2 Instagram, a3 mobile (as +61). */
   const mob=(q.get('mobile')||'').replace(/[^\d+]/g,'').replace(/^0(?=4)/,'+61');
-  const p=new URLSearchParams({hide_gdpr_banner:'1',background_color:'0d0c12',text_color:'eeede7',primary_color:'c6ff3d'});
-  if(name)p.set('name',name);if(email)p.set('email',email);
-  if(q.get('clinic'))p.set('a1',q.get('clinic'));if(q.get('ig'))p.set('a2',q.get('ig'));if(mob)p.set('a3',mob);
-  const url=CAL_URL+'?'+p.toString();
+  const url=CAL_URL+'?hide_gdpr_banner=1&background_color=0d0c12&text_color=eeede7&primary_color=c6ff3d';
+  const ca={};if(q.get('clinic'))ca.a1=q.get('clinic');if(q.get('ig'))ca.a2=q.get('ig');if(mob)ca.a3=mob;
+  const prefill={name,email,customAnswers:ca};
+  /* Plain link (only used if the calendar fails to load) carries the same answers */
+  const enc=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  const link=url+'&'+enc({name,email,...ca});
   if(name){const g=document.getElementById('greet');g.textContent='';const s=document.createElement('span');s.className='hi';s.textContent='Thanks, '+name+'. ';g.append(s,'Your audit request is in. Pick a time below and we\'ll go through it together on a 45-minute call.');}
   /* Meta: count a confirmed booking */
   addEventListener('message',e=>{if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Schedule')});
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);
   const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;
   /* The day and time picker shows straight away, starting from the first open day. The frame grows to fit each step (times, then questions). */
-  const fail=()=>{const f=document.getElementById('fb');if(f){f.textContent='';const a=document.createElement('a');a.href=url;a.textContent='Calendar didn\'t load. Tap here to pick a time.';f.append(a)}};
+  const fail=()=>{const f=document.getElementById('fb');if(f){f.textContent='';const a=document.createElement('a');a.href=link;a.textContent='Calendar didn\'t load. Tap here to pick a time.';f.append(a)}};
   s.onerror=fail;
-  s.onload=()=>{if(!window.Calendly)return fail();const h=document.createElement('div');h.className='calendly-inline-widget';document.getElementById('fb').remove();document.getElementById('cal').appendChild(h);Calendly.initInlineWidget({url,parentElement:h,resize:true})};
+  s.onload=()=>{if(!window.Calendly)return fail();const h=document.createElement('div');h.className='calendly-inline-widget';document.getElementById('fb').remove();document.getElementById('cal').appendChild(h);Calendly.initInlineWidget({url,parentElement:h,prefill,resize:true})};
   document.head.appendChild(s);
 }
 </script>
